@@ -51,7 +51,7 @@ img{max-width:100%}
 header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;max-width:1040px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.logo-mark{width:38px;height:38px;border-radius:8px;background:var(--main);display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.05rem;flex:none}
+.logo-mark{width:38px;height:38px;border-radius:8px;background:var(--main);display:grid;place-items:center;color:#fff;font-weight:700;font-size:.82rem;flex:none;writing-mode:vertical-rl;letter-spacing:.04em;line-height:1}
 .logo-text{line-height:1.3}
 .logo-text b{display:block;font-size:1.05rem;white-space:nowrap}
 .logo-text small{color:var(--muted);font-size:.75rem}
@@ -364,7 +364,7 @@ footer .op{border-top:1px solid #5c463c;margin-top:14px;padding-top:14px}
 <header>
   <div class="head">
     <a class="logo" href="#top">
-      <span class="logo-mark">北</span>
+      <span class="logo-mark" aria-hidden="true">北山</span>
       <span class="logo-text"><b>北山文化圏センター</b><small>整備事業の情報サイト</small></span>
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="gnav">メニュー</button>
