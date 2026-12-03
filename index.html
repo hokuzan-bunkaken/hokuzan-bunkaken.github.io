@@ -7,7 +7,7 @@
 <script>
 // アクセス解析（Google アナリティクス 4）。測定ID（G-で始まる）を入れると動く。空のあいだは何も読み込まない。
 // 手元のプレビュー（localhost・ファイル）では動かさない。ページの切り替え（#〜）ごとに show() から ga_page() を呼ぶ。
-const GA_ID = '';
+const GA_ID = 'G-6P6JLQDQFC';
 const GA_ON = /^G-[A-Z0-9]+$/.test(GA_ID) && location.protocol.startsWith('http') && !['localhost','127.0.0.1'].includes(location.hostname);
 if (GA_ON) {
   const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
