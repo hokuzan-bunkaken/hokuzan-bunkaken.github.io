@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北山文化圏センター 情報サイト</title>
+<script>
+// アクセス解析（Google アナリティクス 4）。測定ID（G-で始まる）を入れると動く。空のあいだは何も読み込まない。
+// 手元のプレビュー（localhost・ファイル）では動かさない。ページの切り替え（#〜）ごとに show() から ga_page() を呼ぶ。
+const GA_ID = '';
+const GA_ON = /^G-[A-Z0-9]+$/.test(GA_ID) && location.protocol.startsWith('http') && !['localhost','127.0.0.1'].includes(location.hostname);
+if (GA_ON) {
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', GA_ID, { send_page_view: false });
+}
+// 「#news/kiji3」を「…/news/kiji3」のような道すじにして送る（レポートでページごとに分かれて見えるように）
+function ga_page(name){
+  if (!GA_ON) return;
+  const path = location.pathname.replace(/\/?(index\.html)?$/, '/') + name;
+  gtag('event', 'page_view', { page_title: document.title, page_location: location.origin + path, page_path: path });
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1f2a33; --muted:#5a6872; --line:#e3e0d8;
+  --main:#ad5230;        /* 赤と橙の中間（文字・線・ボタン。白い文字が読める濃さ） */
+  --main-soft:#fbe9e0;   /* 同じ色のごく薄い地 */
+  --nav-on:#f4b89e;      /* 薄い赤橙（メニューの選択中） */
+  --nav-on-ink:#4d2010;
+  --accent:#8f3a1f;      /* 深い赤瓦 */
+  --accent-soft:#f6e3d8;
+  --done:#2f7d4f; --doing:#c98a12; --todo:#9aa5ad;
+  --todo-mark:#fff8e1;
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.85}
+a{color:var(--main)}
+img{max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+
+/* ヘッダー */
+header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;max-width:1040px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo-mark{width:38px;height:38px;border-radius:8px;background:var(--main);display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.05rem;flex:none}
+.logo-text{line-height:1.3}
+.logo-text b{display:block;font-size:1.05rem;white-space:nowrap}
+.logo-text small{color:var(--muted);font-size:.75rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
+nav a{display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:500}
+nav a:hover{background:var(--main-soft)}
+nav a[aria-current="page"]{background:var(--nav-on);color:var(--nav-on-ink);font-weight:700}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}
+@media (max-width:820px){
+  .menu-btn{display:block}
+  nav{display:none;width:100%}
+  nav.open{display:block}
+  .head{flex-wrap:wrap}
+  nav ul{flex-direction:column;padding-bottom:8px}
+}
+
+/* ページ */
+main section.page{display:none;padding:32px 0 56px}
+main section.page.show{display:block}
+h1{font-size:1.75rem;line-height:1.4;margin:0 0 8px}
+h2{font-size:1.3rem;margin:44px 0 14px;padding-left:12px;border-left:5px solid var(--main);line-height:1.4}
+h3{font-size:1.08rem;margin:24px 0 8px}
+p{margin:0 0 14px}
+.lead{color:var(--muted);margin-bottom:24px}
+.updated{font-size:.85rem;color:var(--muted)}
+
+/* ヒーロー */
+.hero{background:linear-gradient(100deg,rgba(16,52,64,.86) 0%,rgba(20,62,76,.62) 48%,rgba(29,90,110,.10) 100%),url(img/hero-chokan.jpg) center 62%/cover,var(--main);color:#fff;border-radius:14px;padding:40px 28px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero h1{font-size:1.9rem;color:#fff}
+.hero p{max-width:620px;opacity:.95}
+.hero::after{content:"";position:absolute;right:-40px;bottom:-40px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+@media (max-width:600px){.hero{padding:28px 20px}.hero h1{font-size:1.45rem}h1{font-size:1.45rem}}
+
+/* 要確認・素材の印 */
+.todo{background:var(--todo-mark);border:1px dashed #d9b84a;border-radius:4px;padding:0 6px;font-size:.78rem;color:#7a5d00;white-space:nowrap}
+.ph{background:repeating-linear-gradient(45deg,#f1efe9,#f1efe9 10px,#ebe8e0 10px,#ebe8e0 20px);border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);font-size:.88rem;min-height:180px;text-align:center;padding:16px;margin:12px 0 20px}
+
+/* 進捗カード */
+.status-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:820px){.status-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.status-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;margin-bottom:8px}
+.b-done{background:var(--done)} .b-doing{background:var(--doing)} .b-todo{background:var(--todo)}
+.card .when{font-size:.85rem;color:var(--muted);margin:0}
+.card .now{margin:0 0 4px;font-size:.95rem}
+.steps{display:flex;gap:4px;margin:10px 0 6px}
+.steps span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps span.on{background:var(--main)}
+.steps-label{font-size:.72rem;color:var(--muted);display:flex;justify-content:space-between}
+
+/* お知らせ */
+.news{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.news li{display:flex;gap:16px;padding:14px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.news time{color:var(--muted);font-size:.9rem;min-width:96px}
+.tag{font-size:.72rem;border:1px solid var(--main);color:var(--main);border-radius:4px;padding:0 6px;height:fit-content;margin-top:4px}
+
+/* 施設カード */
+.fac-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (max-width:640px){.fac-grid{grid-template-columns:1fr}}
+.fac{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);display:block}
+.fac:hover{border-color:var(--main)}
+.fac .ph{margin:0;border:0;border-radius:0;min-height:130px}
+.fac div.body{padding:14px 18px}
+.fac b{font-size:1.08rem}
+.fac p{margin:4px 0 0;font-size:.92rem;color:var(--muted)}
+
+/* 表 */
+.table-wrap{overflow-x:auto;margin:12px 0 20px}
+table{border-collapse:collapse;width:100%;background:var(--surface);font-size:.94rem;min-width:520px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--main-soft);font-weight:700}
+
+/* 年表 */
+.gantt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;overflow-x:auto}
+.g-inner{min-width:660px;position:relative;padding-top:28px}
+.g-row{display:grid;grid-template-columns:180px 1fr;align-items:center;min-height:46px;border-bottom:1px dashed var(--line)}
+.g-row:last-child{border-bottom:0}
+.g-row.head-row{min-height:30px;font-size:.8rem;color:var(--muted)}
+.g-label{font-weight:700;font-size:.9rem;white-space:nowrap}
+.g-track{position:relative;height:100%;min-height:46px}
+.g-years{display:grid;grid-template-columns:repeat(7,1fr)}
+.g-years span{text-align:center;border-left:1px solid var(--line);line-height:1.3}
+.g-bar{position:absolute;top:12px;height:22px;border-radius:5px;font-size:.72rem;color:#fff;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.g-plan{background:#e7b49c;color:#4d2010}
+.g-build{background:var(--doing)}
+.g-run{background:var(--done);padding-left:22px}
+.g-open{position:absolute;top:8px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--accent);color:#fff;font-size:.68rem;display:grid;place-items:center;font-weight:700;box-shadow:0 0 0 3px #fff}
+.g-now{position:absolute;top:28px;bottom:0;width:2px;background:var(--accent);z-index:2}
+.g-now span{position:absolute;top:-26px;left:-4px;background:var(--accent);color:#fff;font-size:.7rem;padding:1px 6px;border-radius:3px;white-space:nowrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+
+/* 経緯 */
+.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--main-soft)}
+.timeline li{position:relative;padding:0 0 18px 12px}
+.timeline li::before{content:"";position:absolute;left:-31px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--main)}
+.timeline li.future::before{border-color:var(--todo)}
+.timeline b{display:block;font-size:.88rem;color:var(--main)}
+.timeline li.future b{color:var(--muted)}
+
+figure.photo{margin:12px 0 22px}
+figure.photo img{display:block;width:100%;border-radius:10px;border:1px solid var(--line)}
+figure.photo figcaption{font-size:.82rem;color:var(--muted);margin-top:6px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0 6px}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.gallery-cap{font-size:.85rem;color:var(--muted);margin:0 0 18px}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.forms div{background:var(--main-soft);border-radius:10px;padding:12px 14px;font-size:.92rem;line-height:1.6}
+.forms b{display:block;font-size:1rem;margin-bottom:2px}
+.btn{display:inline-block;background:var(--main);color:#fff;text-decoration:none;padding:10px 20px;border-radius:8px;font-weight:500;font-size:.95rem}
+.btn.light{background:#fff;color:var(--main)}
+.maplink{display:inline-block;white-space:nowrap;font-size:.85rem;padding:1px 10px;margin-left:4px;border:1px solid var(--main);border-radius:999px;text-decoration:none}
+.maplink::before{content:"📍";margin-right:3px}
+.note{background:var(--accent-soft);border-radius:10px;padding:14px 18px;font-size:.92rem}
+
+/* フッター */
+/* トップのお知らせ */
+.top-news{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 20px 10px;margin-bottom:22px}
+.top-news-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.top-news-head h2{margin:14px 0 8px}
+.top-news-head a{font-size:.9rem;white-space:nowrap}
+.top-news .news{border-top:0}
+.top-news .news li:last-child{border-bottom:0}
+
+/* 募集の帯 */
+.banner{display:flex;align-items:center;gap:14px;background:var(--accent-soft);border:1px solid #e8c9bf;border-radius:12px;padding:14px 18px;margin:0 0 24px;text-decoration:none;color:var(--ink)}
+.banner:hover{border-color:var(--accent)}
+.banner-tag{background:var(--accent);color:#fff;font-weight:700;font-size:.78rem;padding:3px 10px;border-radius:999px;flex:none}
+.banner small{color:var(--muted)}
+.banner-go{margin-left:auto;color:var(--accent);font-weight:700;font-size:.9rem;flex:none}
+@media (max-width:600px){.banner{flex-wrap:wrap}.banner-go{margin-left:0}}
+
+/* お知らせ */
+.news a{color:var(--ink);text-decoration:none}
+.news a:hover{color:var(--main);text-decoration:underline}
+.news .pin{color:var(--accent);font-weight:700;font-size:.78rem;margin-right:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.chips button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--main);color:#fff;border-color:var(--main)}
+.news-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+@media (max-width:820px){.news-cards{grid-template-columns:1fr}}
+.ncard{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+.ncard:hover{border-color:var(--main)}
+.ncard img,.ncard .noimg{width:100%;height:150px;object-fit:cover;display:block}
+.ncard .noimg{background:linear-gradient(135deg,var(--main-soft),#f3efe6);display:grid;place-items:center;color:var(--main);font-weight:700;font-size:.9rem}
+.ncard div.b{padding:12px 16px}
+.ncard time{font-size:.8rem;color:var(--muted)}
+.ncard b{display:block;margin:4px 0;line-height:1.5}
+.article{max-width:720px}
+.article .meta{color:var(--muted);font-size:.88rem;margin-bottom:6px}
+.article .lead{font-size:1.05rem;color:var(--ink);background:var(--main-soft);border-radius:10px;padding:14px 18px}
+.article h3{font-size:1.12rem;margin:30px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.article .refs{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:10px;word-break:break-all}
+.article .refs li{margin-bottom:4px}
+.back{display:inline-block;margin:0 0 16px;font-size:.9rem}
+.article table{min-width:0}
+
+/* よくある質問 */
+.faq-group{margin-bottom:8px}
+details.qa{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 16px}
+details.qa summary{cursor:pointer;padding:12px 0;font-weight:700;list-style:none;display:flex;gap:10px}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::before{content:"Q";color:var(--main);font-weight:700}
+details.qa[open] summary{border-bottom:1px dashed var(--line)}
+details.qa .a{padding:12px 0 14px;display:flex;gap:10px}
+details.qa .a::before{content:"A";color:var(--accent);font-weight:700}
+
+/* 検討の記録・運営の体制 */
+.lanes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 18px 16px}
+.lane{padding:12px 0;border-bottom:1px dashed var(--line)}
+.lane-name{display:block;color:var(--main);font-size:.92rem;margin-bottom:6px}
+.lane-row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.lane-fac{font-weight:700;font-size:.88rem;width:11em;flex:none}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;flex:1;min-width:0}
+.flow li{position:relative;border:1px solid var(--todo);border-radius:8px;padding:5px 12px;font-size:.86rem;line-height:1.45;background:#fff}
+.flow li small{display:block;font-size:.74rem;color:var(--muted)}
+.flow li.done{background:var(--done);border-color:var(--done);color:#fff}
+.flow li.doing{background:var(--doing);border-color:var(--doing);color:#fff}
+.flow li.done small,.flow li.doing small{color:#fff;opacity:.9}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem}
+.rec{margin:12px 0 20px}
+.rec.sample{border-style:dashed}
+.rec-dl{display:grid;grid-template-columns:7.5em 1fr;gap:8px 14px;margin:10px 0 0;font-size:.95rem}
+.rec-dl dt{font-weight:700;color:var(--main)}
+.rec-dl dd{margin:0;min-width:0}
+@media (max-width:560px){.rec-dl{grid-template-columns:1fr;gap:2px}.rec-dl dd{margin-bottom:10px}.lane-fac{width:100%}}
+.roles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:640px){.roles{grid-template-columns:1fr}}
+.roles .card p{font-size:.95rem;margin:0 0 6px}
+.role-no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--main);color:#fff;font-weight:700;font-size:.85rem;margin-bottom:6px}
+@media (min-width:821px){nav a{padding:6px 10px;font-size:.88rem}}
+
+/* ===== 今帰仁らしさの見た目（.dz のページだけ） ===== */
+:root{ --kawara:#b8492f; --kibi:#5e8a3a; --umi:#2a6a80; --kokuto:#8a5a2b; --washi:#f6f0e6; --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif; }
+.dz h1,.dz h2,.dz h3{font-family:var(--mincho);letter-spacing:.04em}
+.dz h2{border-left:0;padding-left:0;display:flex;align-items:center;gap:14px;font-size:1.55rem;margin-top:52px}
+.dz h2::before{content:"";flex:none;width:23px;height:28px;background:linear-gradient(90deg,var(--kawara) 0 5px,transparent 5px 9px,var(--kawara) 9px 14px,transparent 14px 18px,var(--kawara) 18px 23px);clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}
+.dz h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d8c7b0,transparent)}
+.dz .top-news-head h2::after{display:none}
+@media (max-width:600px){.dz h2{font-size:1.25rem;gap:10px;margin-top:40px}.dz h2::before{width:18px;height:22px}.dz > h1{font-size:1.6rem}}
+.ishi{height:36px;margin:46px 0 6px;background-size:183px 36px !important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='26' viewBox='0 0 132 26'%3E%3Cg fill='%23efe6d8' stroke='%23c8b59c' stroke-width='1.2'%3E%3Cpath d='M2 13 Q3 3 14 3 L27 4 Q31 9 29 13 Q28 22 17 23 L6 22 Q1 19 2 13Z'/%3E%3Cpath d='M33 6 Q35 2 46 3 L58 3 Q62 5 61 11 L49 13 Q36 13 33 6Z'/%3E%3Cpath d='M33 16 Q38 14 50 15 L60 15 Q63 19 60 23 L40 24 Q33 22 33 16Z'/%3E%3Cpath d='M65 4 Q76 2 88 4 Q92 12 89 20 Q80 24 69 22 Q63 14 65 4Z'/%3E%3Cpath d='M93 3 L112 3 Q116 6 114 12 L96 13 Q91 9 93 3Z'/%3E%3Cpath d='M93 16 L106 15 Q109 19 107 23 L96 23 Q92 20 93 16Z'/%3E%3Cpath d='M111 16 Q113 14 120 15 L130 15 L130 23 L114 23 Q110 20 111 16Z'/%3E%3Cpath d='M118 4 L130 3 L130 11 L119 12 Q116 8 118 4Z'/%3E%3C/g%3E%3C/svg%3E") repeat-x left center/183px 36px;opacity:.85}
+/* トップの大きな絵 */
+.dz .hero{min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;padding:56px 44px 40px;border-radius:4px}
+.dz .hero .btn{align-self:flex-start;position:relative;z-index:1}
+.dz .hero h1{font-size:2.55rem;line-height:1.45;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.dz .hero .eyebrow{position:relative;z-index:1;font-family:var(--mincho);font-size:.92rem;letter-spacing:.32em;opacity:.92;margin:0 0 12px;display:flex;align-items:center;gap:12px}
+.dz .hero .eyebrow::before{content:"";width:34px;height:2px;background:#f4c9a8}
+.dz .hero .tate{position:absolute;right:30px;top:34px;z-index:1;writing-mode:vertical-rl;font-family:var(--mincho);font-size:1.02rem;letter-spacing:.5em;opacity:.85;border-left:1px solid rgba(255,255,255,.45);padding-left:12px}
+@media (max-width:700px){.dz .hero{min-height:380px;padding:40px 22px 28px}.dz .hero h1{font-size:1.5rem}.dz .hero .eyebrow{font-size:.78rem;letter-spacing:.18em}.dz .hero .tate{display:none}}
+/* 進み具合のカード */
+.dz .status-grid .card{border:0;border-top:5px solid var(--c);border-radius:0 0 8px 8px;background:#fff;box-shadow:0 1px 0 #e7dccb,0 8px 18px -12px rgba(80,50,20,.25)}
+.dz .status-grid .card h3{font-size:1.15rem}
+.dz .status-grid .card .steps span.on{background:var(--c)}
+.dz .status-grid .card:nth-child(1){--c:var(--kibi)} .dz .status-grid .card:nth-child(2){--c:var(--kawara)} .dz .status-grid .card:nth-child(3){--c:var(--umi)} .dz .status-grid .card:nth-child(4){--c:var(--kokuto)}
+/* 4つの施設のカード */
+.dz .fac{border:0;border-radius:4px;background:#fff;box-shadow:0 10px 24px -16px rgba(80,50,20,.45);transition:transform .2s}
+.dz .fac:hover{transform:translateY(-3px)}
+.dz .fac img,.dz .fac > div:first-child{height:190px !important}
+.dz .fac svg{height:190px !important}
+.dz .fac div.body{padding:16px 20px 18px;border-top:4px solid var(--c)}
+.dz .fac b{font-family:var(--mincho);font-size:1.25rem;letter-spacing:.06em}
+.dz .fac-grid .fac:nth-child(1){--c:var(--kibi)} .dz .fac-grid .fac:nth-child(2){--c:var(--kawara)} .dz .fac-grid .fac:nth-child(3){--c:var(--umi)} .dz .fac-grid .fac:nth-child(4){--c:var(--kokuto)}
+/* 施設の紹介：施設ごとの見出し */
+.fac-head{position:relative;margin:58px 0 18px;min-height:250px;border-radius:4px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:26px 30px;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(20,14,8,.72) 100%),var(--img) center/cover,var(--c)}
+.fac-head.noimg{min-height:190px;padding-top:78px;padding-bottom:58px;color:var(--ink);background:var(--washi) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='26' viewBox='0 0 132 26'%3E%3Cg fill='%23efe6d8' stroke='%23c8b59c' stroke-width='1.2'%3E%3Cpath d='M2 13 Q3 3 14 3 L27 4 Q31 9 29 13 Q28 22 17 23 L6 22 Q1 19 2 13Z'/%3E%3Cpath d='M33 6 Q35 2 46 3 L58 3 Q62 5 61 11 L49 13 Q36 13 33 6Z'/%3E%3Cpath d='M33 16 Q38 14 50 15 L60 15 Q63 19 60 23 L40 24 Q33 22 33 16Z'/%3E%3Cpath d='M65 4 Q76 2 88 4 Q92 12 89 20 Q80 24 69 22 Q63 14 65 4Z'/%3E%3Cpath d='M93 3 L112 3 Q116 6 114 12 L96 13 Q91 9 93 3Z'/%3E%3Cpath d='M93 16 L106 15 Q109 19 107 23 L96 23 Q92 20 93 16Z'/%3E%3Cpath d='M111 16 Q113 14 120 15 L130 15 L130 23 L114 23 Q110 20 111 16Z'/%3E%3Cpath d='M118 4 L130 3 L130 11 L119 12 Q116 8 118 4Z'/%3E%3C/g%3E%3C/svg%3E") repeat-x left bottom 10px/183px 36px;border-top:5px solid var(--c)}
+.fac-head .no{position:absolute;top:14px;left:22px;font-family:var(--mincho);font-size:3.2rem;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.9)}
+.fac-head.noimg .no{-webkit-text-stroke:1.5px var(--c)}
+.fac-head h2{margin:0;font-size:2rem;color:inherit;display:block}
+.fac-head h2::before,.fac-head h2::after{display:none}
+.fac-head p{margin:4px 0 0;font-size:.95rem;opacity:.95}
+.fac-head small{position:absolute;right:14px;bottom:10px;font-size:.72rem;opacity:.8}
+.fac-head.c-kibi{--c:var(--kibi)} .fac-head.c-kawara{--c:var(--kawara)} .fac-head.c-umi{--c:var(--umi)} .fac-head.c-kokuto{--c:var(--kokuto)}
+@media (max-width:600px){.fac-head{min-height:220px;padding:64px 18px 18px;flex-wrap:wrap;align-content:flex-end}.fac-head h2{font-size:1.5rem}.fac-head .no{font-size:2.3rem}.fac-head small{position:static;flex-basis:100%;margin-top:8px}.fac-head.noimg{padding-top:64px}}
+/* ページの頭：題の下に石積みの帯 */
+.dz > h1{font-size:2.05rem;font-weight:800;margin-top:6px}
+.dz > h1 + .lead{margin-bottom:8px}
+.dz > h1 + .lead::after{content:"";display:block;height:36px;margin-top:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='26' viewBox='0 0 132 26'%3E%3Cg fill='%23efe6d8' stroke='%23c8b59c' stroke-width='1.2'%3E%3Cpath d='M2 13 Q3 3 14 3 L27 4 Q31 9 29 13 Q28 22 17 23 L6 22 Q1 19 2 13Z'/%3E%3Cpath d='M33 6 Q35 2 46 3 L58 3 Q62 5 61 11 L49 13 Q36 13 33 6Z'/%3E%3Cpath d='M33 16 Q38 14 50 15 L60 15 Q63 19 60 23 L40 24 Q33 22 33 16Z'/%3E%3Cpath d='M65 4 Q76 2 88 4 Q92 12 89 20 Q80 24 69 22 Q63 14 65 4Z'/%3E%3Cpath d='M93 3 L112 3 Q116 6 114 12 L96 13 Q91 9 93 3Z'/%3E%3Cpath d='M93 16 L106 15 Q109 19 107 23 L96 23 Q92 20 93 16Z'/%3E%3Cpath d='M111 16 Q113 14 120 15 L130 15 L130 23 L114 23 Q110 20 111 16Z'/%3E%3Cpath d='M118 4 L130 3 L130 11 L119 12 Q116 8 118 4Z'/%3E%3C/g%3E%3C/svg%3E") repeat-x left center/183px 36px;opacity:.85}
+/* 記録・体制・見本のカード */
+.dz .card.rec,.dz .roles .card{border:0;border-left:5px solid var(--kawara);border-radius:0 8px 8px 0;background:#fff;box-shadow:0 8px 18px -14px rgba(80,50,20,.35)}
+.dz .card.rec.sample{border-left-style:dashed;border-left-color:#cdbba3}
+.dz .roles .card:nth-child(1){border-left-color:var(--umi)} .dz .roles .card:nth-child(2){border-left-color:var(--kawara)} .dz .roles .card:nth-child(3){border-left-color:var(--kokuto)} .dz .roles .card:nth-child(4){border-left-color:var(--kibi)}
+.dz .role-no{background:transparent;color:var(--kokuto);font-family:var(--mincho);font-size:1.6rem;font-weight:800;width:auto;height:auto}
+.dz .rec-dl dt{font-family:var(--mincho);color:var(--kokuto)}
+/* 年表・経緯 */
+.dz .timeline{border-left-color:#e7d6c2}
+.dz .timeline b{font-family:var(--mincho);font-size:.95rem}
+.dz .gantt,.dz .lanes{border:0;border-radius:4px;box-shadow:0 8px 18px -14px rgba(80,50,20,.35)}
+.dz .lane-name{font-family:var(--mincho);font-size:1rem}
+/* お知らせ・記事・よくある質問 */
+.dz .ncard{border:0;border-radius:4px;box-shadow:0 10px 22px -16px rgba(80,50,20,.45)}
+.dz .ncard b{font-family:var(--mincho);font-size:1.05rem}
+.dz .news li a{font-weight:500}
+.dz .article h1{font-size:1.9rem;line-height:1.5}
+.dz .article h3{font-family:var(--mincho);border-bottom:1px dotted #cdbba3}
+.dz .article .lead{background:var(--washi);border-left:4px solid var(--kawara);border-radius:0 8px 8px 0}
+.dz details.qa{border:0;border-bottom:1px dotted #cdbba3;border-radius:0;background:transparent;margin:0}
+.dz details.qa summary::before{font-family:var(--mincho);font-size:1.15rem}
+.dz details.qa .a::before{font-family:var(--mincho);font-size:1.15rem}
+.dz .faq-group h2{font-size:1.3rem}
+.dz .note{background:var(--washi);border-left:4px solid var(--kokuto);border-radius:0 8px 8px 0}
+.dz .forms div{background:var(--washi)}
+.dz .forms b{font-family:var(--mincho)}
+.dz table{background:transparent;border:0}
+.dz th,.dz td{border:0;border-bottom:1px dotted #cdbba3;padding:12px 10px}
+.dz th{background:transparent;font-family:var(--mincho);color:var(--kokuto);font-weight:700}
+
+footer{background:#3b2a24;color:#efe2db;font-size:.85rem;padding:28px 0}
+footer a{color:#fff}
+footer .op{border-top:1px solid #5c463c;margin-top:14px;padding-top:14px}
+.gallery.sk{grid-template-columns:3fr 2fr;align-items:start}.gallery.sk img{aspect-ratio:auto;object-fit:contain;background:#fff}@media(max-width:560px){.gallery.sk{grid-template-columns:1fr}}
+.sk-quote{margin:.5em 0 1em;padding:.6em 1em;border-left:3px solid #b8492f;background:#faf6f2;font-family:"Noto Serif JP",serif;line-height:1.9}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="michi-map" viewBox="0 0 600 380">
+    <rect x="0" y="0" width="600" height="380" fill="#eef3ea"/>
+    <path d="M0 72 C 160 82, 330 60, 600 34" stroke="#b9c0c4" stroke-width="26" fill="none"/>
+    <path d="M0 72 C 160 82, 330 60, 600 34" stroke="#fff" stroke-width="2" stroke-dasharray="14 10" fill="none"/>
+    <text x="18" y="52" font-size="15" fill="#5a6872">国道</text>
+    <path d="M150 84 C 140 180, 130 280, 118 380" stroke="#c9cfd2" stroke-width="12" fill="none"/>
+    <rect x="178" y="98" width="320" height="270" rx="14" fill="#fff" fill-opacity=".55" stroke="#ad5230" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="190" y="360" font-size="13" fill="#ad5230" font-weight="700">北山文化圏センター</text>
+    <rect x="196" y="110" width="118" height="62" rx="6" fill="#7a6359"/>
+    <text x="255" y="146" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">コミュニティ</text>
+    <text x="255" y="163" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">センター</text>
+    <rect x="196" y="186" width="124" height="96" rx="6" fill="#b8492f"/>
+    <rect x="216" y="206" width="84" height="56" rx="4" fill="#e9f0e2"/>
+    <text x="258" y="240" font-size="14" fill="#7a2c1b" text-anchor="middle" font-weight="700">中央公民館</text>
+    <rect x="214" y="296" width="96" height="44" rx="6" fill="#2f7d4f"/>
+    <text x="262" y="323" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">診療所</text>
+    <rect x="338" y="96" width="112" height="196" rx="8" fill="#fdf0e2" stroke="#c46a1c" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <text x="394" y="186" font-size="16" fill="#a2560f" text-anchor="middle" font-weight="700">道の駅</text>
+    <text x="394" y="206" font-size="13" fill="#a2560f" text-anchor="middle">（予定地）</text>
+    <rect x="468" y="80" width="132" height="300" fill="#d5dadd"/>
+    <text x="534" y="222" font-size="14" fill="#3d4a52" text-anchor="middle" font-weight="700">北部製糖</text>
+    <text x="534" y="240" font-size="13" fill="#3d4a52" text-anchor="middle">今帰仁工場</text>
+    <g transform="translate(560 120)"><path d="M0 -22 L8 4 L0 -2 L-8 4 Z" fill="#3d4a52"/><text x="0" y="20" font-size="13" fill="#3d4a52" text-anchor="middle">北</text></g>
+  </symbol>
+</svg>
+
+
+<header>
+  <div class="head">
+    <a class="logo" href="#top">
+      <span class="logo-mark">北</span>
+      <span class="logo-text"><b>北山文化圏センター</b><small>整備事業の情報サイト</small></span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="gnav">メニュー</button>
+    <nav id="gnav" aria-label="サイト内">
+      <ul>
+        <li><a href="#top">トップ</a></li>
+        <li><a href="#about">事業について</a></li>
+        <li><a href="#facilities">施設の紹介</a></li>
+        <li><a href="#progress">スケジュールと進捗</a></li>
+        <li><a href="#record">検討の記録</a></li>
+        <li><a href="#voice">みんなで考える</a></li>
+        <li><a href="#news">お知らせ</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+        <li><a href="#org">運営の体制</a></li>
+        <li><a href="#site">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ========== トップ ========== -->
+<section class="page dz" id="page-top" data-page="top">
+  <div class="hero">
+    <span class="tate">今帰仁村　仲宗根・玉城</span>
+    <p class="eyebrow">今帰仁村　北山文化圏センター整備事業</p>
+    <h1>歴史と未来をつなぐ、<br>つながりの拠点。</h1>
+    <p>北山文化圏センターは、中央公民館周辺の公共施設を再編し、診療所・中央公民館・コミュニティセンター・道の駅などをひとつのまとまりとして、新たな拠点を整える今帰仁村の事業です。地域・命・世代・文化をつなぎ、ずっと暮らし続けられる村をめざします。</p>
+    <a class="btn light" href="#about">事業のあらましを見る</a>
+    <p style="position:relative;z-index:1;margin:18px 0 0;font-size:.75rem;opacity:.85">図：完成イメージ（中央公民館・コミュニティセンター・駐車場を上空から）出典：今帰仁村</p>
+  </div>
+
+  <div class="top-news">
+    <div class="top-news-head">
+      <h2>お知らせ</h2>
+      <a href="#news">すべて見る →</a>
+    </div>
+    <ul class="news" id="top-news"></ul>
+  </div>
+
+  <a class="banner" href="#news/ws">
+    <span class="banner-tag">参加者募集</span>
+    <span><b>今帰仁中央公民館「発見的方法ワークショップ」</b><br><small>2027年3月12日（金）〜14日（日）2泊3日＋前夜11日のレクチャー（オプション）・定員20人（先着順）・参加無料（宿泊は1泊 学生500円・一般1,500円）</small></span>
+    <span class="banner-go">くわしく →</span>
+  </a>
+
+
+  <figure class="photo">
+    <img src="img/hero-chokan.jpg" alt="中央公民館・コミュニティセンター・駐車場の完成イメージ（鳥瞰図）">
+    <figcaption>完成イメージ（中央公民館・コミュニティセンター・駐車場）出典：今帰仁村</figcaption>
+  </figure>
+
+  <div class="ishi" aria-hidden="true"></div>
+  <h2>いまの進み具合</h2>
+  <p class="updated">2026年11月現在</p>
+  <div class="status-grid">
+    <div class="card">
+      <span class="badge b-done">診療中</span>
+      <h3>診療所</h3>
+      <p class="now">今帰仁診療所が移転し、診療を始めました</p>
+      <div class="steps"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+      <div class="steps-label"><span>計画</span><span>工事</span><span>準備</span><span>開業</span></div>
+      <p class="when">開業：令和8年（2026年）11月2日</p>
+    </div>
+    <div class="card">
+      <span class="badge b-doing">改修中</span>
+      <h3>中央公民館</h3>
+      <p class="now">改修1期（解体・補修）を令和8年度に完了。2期は令和9年度</p>
+      <div class="steps"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+      <div class="steps-label"><span>計画</span><span>工事</span><span>準備</span><span>開業</span></div>
+      <p class="when">利用開始：令和10年度（2028年度）</p>
+    </div>
+    <div class="card">
+      <span class="badge b-doing">工事中</span>
+      <h3>コミュニティセンター</h3>
+      <p class="now">新しい建物の建て替え工事中</p>
+      <div class="steps"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+      <div class="steps-label"><span>計画</span><span>工事</span><span>準備</span><span>開業</span></div>
+      <p class="when">利用開始：令和10年度（2028年度）</p>
+    </div>
+    <div class="card">
+      <span class="badge b-todo">計画中</span>
+      <h3>道の駅</h3>
+      <p class="now">計画づくりの段階</p>
+      <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+      <div class="steps-label"><span>計画</span><span>工事</span><span>準備</span><span>開業</span></div>
+      <p class="when">開業：令和14年（2032年）予定</p>
+    </div>
+  </div>
+  <p style="margin-top:14px"><a href="#progress">スケジュールと進捗をくわしく見る →</a></p>
+
+
+  <div class="ishi" aria-hidden="true"></div>
+  <h2>主な施設</h2>
+  <div class="fac-grid">
+    <a class="fac" href="#facilities"><img src="img/shinryojo-hokencenter.jpg" alt="診療所が入った建物（保健センターだったころ）" style="display:block;width:100%;height:130px;object-fit:cover"><div class="body"><b>診療所</b><p>村の身近な医療の拠点</p></div></a>
+    <a class="fac" href="#facilities"><img src="img/kominkan-nakaniwa.jpg" alt="赤い柱が並ぶ中央公民館と芝生の中庭" style="display:block;width:100%;height:130px;object-fit:cover"><div class="body"><b>中央公民館</b><p>50年使われてきた建物を生かし、新しい活動とにぎわいの場に</p></div></a>
+    <a class="fac" href="#facilities"><img src="img/komisen-sketch.jpg" alt="新しいコミュニティセンターのスケッチ" style="display:block;width:100%;height:130px;object-fit:contain;background:#fff"><div class="body"><b>コミュニティセンター</b><p>ホールを備えた、村の集まりの場</p></div></a>
+    <a class="fac" href="#facilities"><div style="height:130px;overflow:hidden;background:#eef3ea"><svg style="display:block;width:100%;height:130px" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 380" role="img" aria-label="道の駅の予定地の位置図。国道に面し、中央公民館の東どなり、北部製糖の工場とのあいだ"><use href="#michi-map"/></svg></div><div class="body"><b>道の駅</b><p>今帰仁の食と産業を伝え、訪れる人と村をつなぐ場</p></div></a>
+  </div>
+</section>
+
+<!-- ========== 事業について ========== -->
+<section class="page dz" data-page="about">
+  <h1>事業について</h1>
+  <p class="lead">北山文化圏センターが何をつくり、なぜ必要なのかをまとめました。</p>
+
+  <h2>北山文化圏センターとは</h2>
+  <p>今帰仁村仲宗根・玉城の中央公民館周辺の公共施設を再編し、診療所・中央公民館・コミュニティセンター・道の駅などを、ひとつの「北山文化圏センター」として整える事業です。</p>
+  <p>施設はそれぞれ別の役割をもちながら、駐車場や広場を共有し、村民の暮らしと、村を訪れる人の両方を支える場所をめざしています。</p>
+  <figure class="photo">
+    <img src="img/ichizu.jpg" style="max-width:600px" alt="航空写真に、保健センター・中央公民館・コミュニティセンター・工事の範囲を示した位置図">
+    <figcaption>位置図（航空写真）出典：今帰仁村</figcaption>
+  </figure>
+
+  <h2>なぜこの事業を行うのか</h2>
+  <h3>1. 建物の老朽化</h3>
+  <p>中央公民館は昭和50年（1975年）の完成から50年、コミュニティセンターは昭和59年（1984年）の開館から40年以上がたち、設備の不具合が増えていました。</p>
+  <figure class="photo">
+    <img src="img/kominkan-rouka-tenjo.jpg" style="max-width:520px" alt="中央公民館の天井。コンクリートがはがれ、中の鉄筋がさびて見えている">
+    <figcaption>改修前の中央公民館の天井。コンクリートがはがれ、中の鉄筋がさびていた（2020年6月）</figcaption>
+  </figure>
+  <h3>2. 機能のまとめ直し</h3>
+  <p>村役場の新庁舎への移転などで、村の施設の使われ方が変わってきました。ばらばらになった機能を、使いやすい形でまとめ直します。</p>
+  <h3>3. 村の産業と交流の拠点づくり</h3>
+  <p>隣接する土地を取り込んで、今帰仁の食や産業を伝え、村内外の人が行き交う場所をつくります。</p>
+
+  <h2>めざす姿</h2>
+  <p>今帰仁村は、琉球の三山時代に「北山」の拠点だった、歴史と文化の香り高い村です。いまも地域の伝統が各地に残り、「北山の風（演技集団）」など、若い世代が北山の文化を受け継ぐ取り組みも生まれています。海・山・川の豊かな自然にも恵まれています。</p>
+  <p>こうした財産を暮らしと切り離さず、大切に守りながら生かし、次の世代へ受け継いでいく。北山文化圏センターは、そのための<b>「つながりの拠点」</b>です。拠点と拠点をつなぎ、歴史と未来をつなぐ場所をめざします。</p>
+  <p>住民が住みやすく、ずっと暮らし続けられる村にするため、地域・命・世代・文化をつなぐ施設を整えます。</p>
+
+  <h2>これまでの経緯とこれから</h2>
+  <ul class="timeline">
+    <li><b>令和4年度（2022年度）</b>北山文化圏センター整備基本計画をまとめる</li>
+    <li><b>令和6年度（2024年度）</b>整備事業が始まる。測量・地質調査、設計</li>
+    <li><b>令和7年度（2025年度）</b>保健センターの改修工事、道路の舗装・排水などの工事が完了</li>
+    <li><b>令和8年（2026年）6月10日</b>北山文化圏センター施設の設置及び管理に関する条例が村議会で可決</li>
+    <li><b>令和8年（2026年）11月2日</b>診療所（今帰仁診療所）が移転して開業</li>
+    <li><b>令和8年度（2026年度）</b>中央公民館の改修1期（解体・補修）が完了。コミュニティセンターの建て替え工事（工事中）</li>
+    <li class="future"><b>令和9年（2027年）3月</b>マスタープランと基本計画をまとめる（予定）</li>
+    <li class="future"><b>令和9年度（2027年度）</b>中央公民館の改修2期、旧コミュニティセンターの解体、駐車場・外構の工事（予定）</li>
+    <li class="future"><b>令和10年度（2028年度）</b>中央公民館・コミュニティセンターが利用開始（予定）</li>
+    <li class="future"><b>令和14年（2032年）</b>道の駅が開業（予定）</li>
+  </ul>
+
+  <h2>中央公民館という建物について</h2>
+  <p>中央公民館は、象設計集団が設計し（アトリエ・モビルが協力）、昭和50年（1975年）に完成しました。沖縄の伝統的な建築の考え方を取り入れて設計され、建築として高い評価を受けてきた建物です。今回の改修（設計はAMS＋ホープ）では、建物の良さを残しながら耐震性を高め、ギャラリー・キッチンスタジオ・講堂などを備えた新しい使い方に生まれ変わります。</p>
+  <figure class="photo">
+    <img src="img/kominkan-kairou.jpg" style="max-width:640px" alt="赤い柱がまっすぐ並ぶ中央公民館の回廊。右手に芝生と花">
+    <figcaption>赤い柱が並ぶ回廊（改修前、2020年1月）</figcaption>
+  </figure>
+
+</section>
+
+<!-- ========== 施設の紹介 ========== -->
+<section class="page dz" data-page="facilities">
+  <h1>施設の紹介</h1>
+  <p class="lead">主な施設の役割と、開く時期です。</p>
+
+  <header class="fac-head c-kibi" style="--img:url(img/shinryojo-hokencenter.jpg)"><span class="no">01</span><div><h2>診療所</h2><p>村の身近な医療の拠点</p></div><small>診療所が入った建物（保健センターだったころ、2025年7月）</small></header>
+  <div class="table-wrap"><table>
+    <tr><th style="width:9em">開業</th><td>令和8年（2026年）11月2日（今帰仁診療所が移転）</td></tr>
+    <tr><th>役割</th><td>村の身近な医療の拠点</td></tr>
+    <tr><th>診療の案内</th><td>診療科目・診療時間などは、<a href="https://nakijinsin.com/" target="_blank" rel="noopener">今帰仁診療所のサイト</a>をご覧ください。</td></tr>
+  </table></div>
+
+  <header class="fac-head c-kawara" style="--img:url(img/kominkan-nakaniwa.jpg)"><span class="no">02</span><div><h2>中央公民館</h2><p>50年使われてきた建物を生かし、新しい活動とにぎわいの場に</p></div><small>中央公民館と芝生の中庭（改修前、2024年10月）</small></header>
+  <div class="gallery">
+    <img src="img/kominkan-hashira3.jpg" alt="中庭に立つ3本の赤い柱。上にシーサーがのる">
+    <img src="img/kominkan-hashira.jpg" alt="中庭に面して並ぶ赤い柱">
+    <img src="img/kominkan-amahaji.jpg" alt="柱と屋根に囲まれた半屋外の空間">
+    <img src="img/koji-kominkan-naibu.jpg" alt="改修工事中の中央公民館の内部。赤い柱と黄色い柱が並ぶ">
+  </div>
+  <p class="gallery-cap">左から：中庭に立つ3本の柱（2020年1月）、中庭に面した柱（2021年9月）、半屋外の空間（2021年9月）、改修工事中の内部（2026年7月）</p>
+  <div class="table-wrap"><table>
+    <tr><th style="width:9em">利用開始</th><td>令和10年度（予定）</td></tr>
+    <tr><th>改修工事</th><td>2回に分けて行います。1期（解体と補修）は令和8年度に完了、2期は令和9年度の予定です。</td></tr>
+    <tr><th>主な部屋</th><td>講堂、活動室、ギャラリー、キッチンスタジオ、事務室</td></tr>
+    <tr><th>特徴</th><td>建物の周りの縁側のような半屋外の空間も、そのまま生かします。</td></tr>
+    <tr><th>使い方</th><td>これから地域の声も聞きながら決めていきます。</td></tr>
+  </table></div>
+  <figure class="photo">
+    <a href="img/heimen.png" target="_blank" rel="noopener"><img src="img/heimen.png" alt="改修後の中央公民館の平面図。ギャラリー、キッチンスタジオ、事務室、活動室、講堂、半屋外のフリースペースが配置されている"></a>
+    <figcaption>改修後の平面図（2期工事）。押すと大きく開きます。出典：今帰仁村 中央公民館改修工事</figcaption>
+  </figure>
+
+  <header class="fac-head c-umi" style="--img:url(img/komisen-mokei-zentai.jpg)"><span class="no">03</span><div><h2>コミュニティセンター</h2><p>ホールを備えた、村の集まりの場</p></div><small>新しいコミュニティセンターの模型（2026年5月）</small></header>
+  <figure class="photo">
+    <img src="img/komisen-sketch.jpg" style="width:100%;max-width:420px;background:#fff" alt="新しいコミュニティセンターのスケッチ。2階建ての建物と、中央公民館側に広がる外の空間">
+    <figcaption>新しいコミュニティセンターのスケッチ 出典：広報なきじん 2026年7月号（今帰仁村）</figcaption>
+  </figure>
+  <div class="gallery">
+    <img src="img/komisen-mokei-zentai.jpg" alt="模型。左に柱で囲まれた中央公民館、右に新しいコミュニティセンター">
+    <img src="img/komisen-mokei-naka.jpg" alt="新しいコミュニティセンターの模型を上から見たところ。ホールの客席が見える">
+  </div>
+  <p class="gallery-cap">新しいコミュニティセンターの模型（2026年5月）。左：中央公民館（左奥）と並んだ全体、右：屋根を外して上から見たホール</p>
+  <figure class="photo">
+    <img src="img/hero-chokan.jpg" alt="完成イメージ（鳥瞰図）">
+    <figcaption>センター全体の完成イメージ 出典：今帰仁村</figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <tr><th style="width:9em">利用開始</th><td>令和10年度（予定）</td></tr>
+    <tr><th>工事</th><td>令和8年度に新しい建物の建て替え工事。いまの（旧）建物は令和9年度に解体する予定です。</td></tr>
+    <tr><th>建物</th><td>鉄筋コンクリート造（一部鉄骨造）の2階建て</td></tr>
+    <tr><th>主な部屋</th><td>ホールと舞台（客席300席の予定）、会議室、授乳室など</td></tr>
+    <tr><th>役割</th><td>敬老会や発表会など、村の大きな集まりの場</td></tr>
+  </table></div>
+
+  <header class="fac-head noimg c-kokuto"><span class="no">04</span><div><h2>道の駅</h2><p>今帰仁の食と産業を伝え、訪れる人と村をつなぐ場</p></div></header>
+  <figure class="photo">
+    <div style="max-width:640px;border:1px solid var(--line);border-radius:10px;overflow:hidden"><svg style="display:block;width:100%;height:auto" viewBox="0 0 600 380" role="img" aria-label="道の駅の予定地の位置図。国道に面し、中央公民館の東どなり、北部製糖の工場とのあいだ"><use href="#michi-map"/></svg></div>
+    <figcaption>道の駅の予定地（略図）。国道に面し、中央公民館の東どなりにあたります。場所はおおよそで、範囲や建物の配置はこれから決めます。</figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <tr><th style="width:9em">開業</th><td>令和14年（予定）。前倒しできないかも検討しています。</td></tr>
+    <tr><th>めざす姿</th><td>今帰仁の食と産業を伝え、村を訪れる人を迎える場所</td></tr>
+    <tr><th>名前・内容</th><td>これから決めていきます。</td></tr>
+  </table></div>
+</section>
+
+<!-- ========== スケジュールと進捗 ========== -->
+<section class="page dz" data-page="progress">
+  <h1>スケジュールと進捗</h1>
+  <p class="lead">施設ごとの予定と、いまどこまで進んでいるかです。</p>
+  <p class="updated">最終更新：2026年12月3日</p>
+
+  <h2>全体の年表</h2>
+  <div class="gantt">
+    <div class="g-inner" id="gantt"></div>
+    <div class="legend">
+      <span><i style="background:#e7b49c"></i>計画・設計</span>
+      <span><i style="background:var(--doing)"></i>工事・準備</span>
+      <span><i style="background:var(--done)"></i>運営</span>
+      <span><i style="background:var(--accent);border-radius:50%"></i>開業・利用開始</span>
+    </div>
+  </div>
+  <p style="font-size:.85rem;color:var(--muted);margin-top:8px">年度は4月から翌年3月まで。道の駅の設計・工事の時期はあくまで予定で、国との調整により変わる可能性があります。</p>
+
+  <h2>年度ごとの予定</h2>
+  <div class="table-wrap"><table>
+    <tr><th>施設</th><th>令和7年度</th><th>令和8年度</th><th>令和9年度</th><th>令和10年度</th><th>〜令和14年</th></tr>
+    <tr><td><b>診療所</b></td><td>建物が完成</td><td>11月 開業</td><td>運営</td><td>運営</td><td>運営</td></tr>
+    <tr><td><b>中央公民館</b></td><td>―</td><td>改修1期 完了</td><td>改修2期</td><td>利用開始</td><td>運営</td></tr>
+    <tr><td><b>コミュニティセンター</b></td><td>設計</td><td>建て替え工事</td><td>旧館の解体</td><td>利用開始</td><td>運営</td></tr>
+    <tr><td><b>駐車場・外構</b></td><td>舗装・排水 完了</td><td>―</td><td>駐車場・外構の工事</td><td>利用開始</td><td>―</td></tr>
+    <tr><td><b>道の駅</b></td><td>―</td><td>計画づくり</td><td>計画・設計</td><td>設計・工事（予定）</td><td>開業</td></tr>
+  </table></div>
+
+  <h2>計画づくりの予定</h2>
+  <ul class="timeline">
+    <li class="future"><b>令和9年（2027年）3月</b>マスタープラン（全体の方向）と基本計画をまとめる</li>
+    <li class="future"><b>令和9年（2027年）3月</b>中央公民館の設計者・丸山欣也さんと、建物の使い方を考える「発見的方法ワークショップ」を開く予定（<a href="#news/ws">参加者募集</a>）</li>
+  </ul>
+
+  <p>会議の開催の記録は <a href="#record">検討の記録</a>、ワークショップや意見募集は <a href="#voice">みんなで考える</a> をご覧ください。</p>
+
+  <div class="note">このページは、工事や会議に動きがあったときと、少なくとも毎月1回、内容を見直して更新します。</div>
+</section>
+
+<!-- ========== 検討の記録 ========== -->
+<section class="page dz" data-page="record">
+  <h1>検討の記録</h1>
+  <p class="lead">計画づくりの節目と、会議の開催の記録です。</p>
+  <p class="updated">最終更新：2026年12月3日</p>
+
+  <div class="note" style="margin-bottom:8px"><b>このページに載せるもの</b>：会議の日時・場所・議題、話し合った内容の要旨、公開できる資料。<br><b>載せないもの</b>：会議での一人ひとりの発言。</div>
+
+  <h2>いまの状況（2026年12月現在）</h2>
+  <p>マスタープラン（全体の方向）の原稿づくりを進めています。令和9年（2027年）3月に完成する予定です。</p>
+
+  <h2>計画づくりの流れ</h2>
+  <div class="lanes">
+    <div class="lane">
+      <b class="lane-name">施設の整備</b>
+      <div class="lane-row"><span class="lane-fac">診療所</span><ol class="flow"><li class="done">建物が完成</li><li class="done">開業<small>令和8年（2026年）11月2日</small></li></ol></div>
+      <div class="lane-row"><span class="lane-fac">中央公民館</span><ol class="flow"><li class="doing">改修1期<small>令和8年度</small></li><li>改修2期<small>令和9年度</small></li><li>利用開始<small>令和10年度（2028年度）</small></li></ol></div>
+      <div class="lane-row"><span class="lane-fac">コミュニティセンター</span><ol class="flow"><li class="doing">建て替え工事<small>令和8年度</small></li><li>旧館の解体<small>令和9年度</small></li><li>利用開始<small>令和10年度（2028年度）</small></li></ol></div>
+    </div>
+    <div class="lane">
+      <b class="lane-name">全体の計画づくり</b>
+      <div class="lane-row"><ol class="flow"><li class="done">整備基本計画</li><li class="done">条例の可決<small>令和8年6月</small></li><li class="doing">マスタープラン<small>令和9年（2027年）3月</small></li><li>基本計画<small>令和9年（2027年）3月</small></li><li>道の駅の設計・工事</li><li>道の駅の開業<small>令和14年（2032年）予定</small></li></ol></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--done)"></i>終わったこと</span><span><i style="background:var(--doing)"></i>いま進めていること</span><span><i style="background:#fff;border:1px solid var(--todo)"></i>これから</span></div>
+  </div>
+  <p style="margin-top:14px">診療所は令和8年（2026年）11月2日に開業しました。中央公民館は改修の1期（解体と補修）を令和8年度に終えます（2期は令和9年度の予定）。コミュニティセンターは、令和8年度に新しい建物の建て替え工事を行っています。</p>
+  <p>これと並行して、施設をどう使い、どう結びつけるかの全体の方向（マスタープラン）と基本計画を、令和9年（2027年）3月にまとめます。道の駅は、これらの計画をもとに設計・工事を進めます。</p>
+
+  <h2>記録の一覧（新しいものが上）</h2>
+  <div class="table-wrap"><table>
+    <tr><th style="width:3em">番号</th><th style="width:11em">日付</th><th>会議・できごと</th><th>内容の要旨</th></tr>
+    <tr><td>8</td><td>令和9年（2027年）3月（予定）</td><td>マスタープランと基本計画をまとめる</td><td>―</td></tr>
+    <tr><td>7</td><td>令和9年（2027年）3月12〜14日（予定）</td><td>発見的方法ワークショップ</td><td>中央公民館の設計者・丸山欣也さんと、建物の使い方を考えます。（<a href="#news/ws">参加者募集</a>）</td></tr>
+    <tr><td>6</td><td>令和8年（2026年）12月2日</td><td>第3回マスタープラン検討会議</td><td>整備の進め方、施設の配置、コンセプトとブランドづくり、商品づくり、季節ごとの過ごし方についての意見交換。<a href="#rec-3" data-scroll="rec-3">くわしく ↓</a></td></tr>
+    <tr><td>5</td><td>令和8年（2026年）11月2日</td><td>診療所が開業</td><td>今帰仁診療所が移転し、センターで最初の施設として診療を始めました。</td></tr>
+    <tr><td>4</td><td>令和8年（2026年）10月6日</td><td>第2回マスタープラン検討会議</td><td>村内の視察と、道の駅をめざす施設の配置の考え方についての意見交換。<a href="#rec-2" data-scroll="rec-2">くわしく ↓</a></td></tr>
+    <tr><td>3</td><td>令和8年（2026年）7月13日・14日</td><td>第1回マスタープラン検討会議</td><td>計画地の現場視察と、計画の前提（与件）の整理・意見交換。翌日は北部製糖の工場を見学。<a href="#rec-1" data-scroll="rec-1">くわしく ↓</a></td></tr>
+    <tr><td>2</td><td>令和8年（2026年）6月10日</td><td>北山文化圏センター施設の設置及び管理に関する条例が村議会で可決</td><td>―</td></tr>
+    <tr><td>1</td><td>令和4年度（2022年度）</td><td>北山文化圏センター整備基本計画をまとめる</td><td>全体のコンセプトを「歴史と未来をつなぐ つながりの拠点」と定めました。</td></tr>
+  </table></div>
+
+  <h2>会議ごとの記録</h2>
+  <p>会議が開かれるたびに、同じ型で1件ずつ足していきます。</p>
+  <div class="card rec" id="rec-3">
+    <h3>第3回 マスタープラン検討会議</h3>
+    <dl class="rec-dl">
+      <dt>日時</dt><dd>令和8年（2026年）12月2日（水）　午前</dd>
+      <dt>場所</dt><dd>今帰仁村コミュニティセンター（オンライン併用）</dd>
+      <dt>議題</dt><dd><ol style="margin:0;padding-left:1.3em"><li>整備にかかる費用の見通しと、整備の進め方</li><li>マスタープランの素案（施設の配置・運営の体制）</li><li>事業のコンセプトと、地域のブランドづくり</li><li>商品づくりと、地域のみなさんが参加する場</li><li>季節や天気に合わせた過ごし方の考え方</li><li>今後の進め方</li></ol></dd>
+      <dt>内容の要旨</dt><dd>道の駅をめざす商業施設について、整備にかかる費用の見通しと進め方を話し合いました。ソーリガーの水辺を生かした水路や広場は、長く使い続ける基盤として大切にする方針を確かめました。施設の配置や、診療所の前の緑の見せ方も、素案に反映して見直します。コンセプトは「歴史と未来をつなぐ つながりの拠点」のもと、エリア全体をソーリガーの「水」で、産業連携ゾーンを「砂糖」でつなぐ考え方で進めます。ブランドの言葉は急いで決めず、村民のみなさんとの対話を重ねながら磨いていきます。あわせて、開業を待たずに商品づくりを始めることや、夏の涼しさ・冬の黒糖づくり・雨の日の過ごし方など、季節や天気に合わせた中身を施設の計画に生かすことを話し合いました。</dd>
+      <dt>次の予定</dt><dd>今回の議論を踏まえ、マスタープランの素案を磨いて取りまとめを進めます。次回（第4回）は令和9年（2027年）2月15日にオンラインで開く予定です。</dd>
+      <dt>掲載日</dt><dd>令和8年（2026年）12月2日</dd>
+    </dl>
+  </div>
+  <div class="card rec" id="rec-2">
+    <h3>第2回 マスタープラン検討会議</h3>
+    <dl class="rec-dl">
+      <dt>日時</dt><dd>令和8年（2026年）10月6日（火）　午前：村内の視察／午後：会議</dd>
+      <dt>場所</dt><dd>今帰仁村役場</dd>
+      <dt>議題</dt><dd><ol style="margin:0;padding-left:1.3em"><li>村内の視察（今帰仁城跡周辺、今泊集落、乙羽岳展望台など）</li><li>道の駅をめざす商業施設の、建物と屋外空間の配置の案</li><li>地域の歴史や暮らしに根ざしたブランドづくり</li></ol></dd>
+      <dt>内容の要旨</dt><dd>午前は、建築、ランドスケープ、地域ブランドデザイン、事業戦略など各分野の専門家が村内を巡り、村の歴史や暮らし、計画地との位置関係を確かめました。午後は、産業連携ゾーンに整備する、道の駅をめざす商業施設について、配置の案が示されました。大きな建物を一つ建てるのではなく、小さな棟を集落のように並べて大きな軒下でつなぐ考え方や、ソーリガーの水辺を生かした広場づくりについて、意見を交わしました。あわせて、村民のみなさんと一緒に考える場の大切さも話し合いました。</dd>
+      <dt>写真</dt><dd><figure class="photo" style="margin:0"><img src="img/kaigi2-mokei.jpg" style="max-width:480px" alt="道の駅をめざす施設の配置を検討するための白い模型"><figcaption>検討に使った配置の模型（検討中の案です）</figcaption></figure></dd>
+      <dt>次の予定</dt><dd>今回の議論を踏まえ、マスタープランの取りまとめを進めます。</dd>
+      <dt>掲載日</dt><dd>令和8年（2026年）10月6日</dd>
+    </dl>
+  </div>
+  <div class="card rec" id="rec-1">
+    <h3>第1回 マスタープラン検討会議</h3>
+    <dl class="rec-dl">
+      <dt>日時</dt><dd>令和8年（2026年）7月13日（月）　14時〜15時 現場視察／15時〜17時30分 会議<br>7月14日（火）　9時〜10時 北部製糖（株）今帰仁事業所の工場見学</dd>
+      <dt>場所</dt><dd>今帰仁村役場（会議）</dd>
+      <dt>議題</dt><dd><ol style="margin:0;padding-left:1.3em"><li>計画の前提（与件）の整理</li><li>検討会議（ディスカッション）</li></ol></dd>
+      <dt>掲載日</dt><dd>令和8年（2026年）7月13日</dd>
+    </dl>
+  </div>
+
+  <h2>会議の体制</h2>
+  <p>計画づくりは、「マスタープラン検討会議」で話し合いながら進めています。</p>
+  <div class="table-wrap"><table>
+    <tr><th style="width:11em">構成</th><td>村と、建築、ランドスケープ、地域ブランドデザイン、事業戦略などの専門家</td></tr>
+  </table></div>
+
+  <div class="note">このページは、会議が開かれたときと計画づくりの節目に更新します。あわせて、少なくとも毎月1回、内容を見直します。</div>
+</section>
+
+<!-- ========== みんなで考える ========== -->
+<section class="page dz" data-page="voice">
+  <h1>みんなで考える</h1>
+  <p class="lead">ワークショップや意見募集のご案内と、いただいた声のまとめです。</p>
+
+  <h2>なぜ声を聞くのか</h2>
+  <p>中央公民館やコミュニティセンター、道の駅の使い方や名前などは、これから決めていくことがたくさんあります。</p>
+  <p>毎日の暮らしで施設を使うのは、村民のみなさんです。そこで、計画づくりの中で、声を聞く場を設けていきます。今年度は事業者の方を対象に2回開く予定です。次年度以降も、随時開く予定です。</p>
+
+  <h2>いま募集していること</h2>
+  <a class="banner" href="#news/ws">
+    <span class="banner-tag">参加者募集</span>
+    <span><b>今帰仁中央公民館「発見的方法ワークショップ」</b><br><small>2027年3月12日（金）〜14日（日）。設計者・丸山欣也さんと、建物の使い方を考えます。</small></span>
+    <span class="banner-go">くわしく →</span>
+  </a>
+
+  <h2>参加の方法</h2>
+  <div class="forms">
+    <div><b>ワークショップ</b>テーマごとに集まって話し合います。日程・場所は決まり次第、お知らせでご案内します。</div>
+    <div><b>問い合わせフォーム</b>いつでも意見をお寄せいただけます。（準備中）</div>
+  </div>
+
+  <h2>これまでの開催</h2>
+  <p>まだ開催していません。開催したあと、その回の資料と、出た意見のまとめを載せます。</p>
+
+  <h2>いただいた声のその後</h2>
+  <p>いただいた意見は、計画づくりの会議で共有し、検討に生かします。どのように生かしたかは、このページでお返しします。</p>
+
+  <h2>個人情報の扱い</h2>
+  <ul>
+    <li>いただいた意見は、個人が特定されない形で事業の検討に生かします。</li>
+    <li>お名前や連絡先は、お返事や参加の連絡のためだけに使い、ほかの目的には使いません。今帰仁村の個人情報の取り扱いの規定に沿って扱います。</li>
+    <li>ワークショップの写真で人物が写るものは、ご本人の了承を得てから載せます。</li>
+  </ul>
+</section>
+
+<!-- ========== お知らせ ========== -->
+<section class="page dz" data-page="news">
+  <h1>お知らせ</h1>
+  <p class="lead">工事の進み具合、募集、読みもの（事業や地域のことを知る記事）をお届けします。</p>
+  <div class="chips" id="chips"></div>
+  <div class="news-cards" id="news-cards"></div>
+  <ul class="news" id="news-list"></ul>
+</section>
+
+<!-- ========== お知らせの記事 ========== -->
+<section class="page dz" data-page="article">
+  <a class="back" href="#news">← お知らせ一覧へ</a>
+  <article class="article" id="article"></article>
+</section>
+
+<!-- ========== よくある質問 ========== -->
+<section class="page dz" data-page="faq">
+  <h1>よくある質問</h1>
+  <p class="lead">村のみなさんから寄せられそうな質問に、いま決まっていることでお答えします。決まっていないことは「まだ決まっていません」とお伝えし、決まり次第、更新します。</p>
+  <p class="updated">最終更新：2026年12月3日</p>
+
+  <h2>事業全体について</h2>
+  <details class="qa"><summary>北山文化圏センターとは何ですか？</summary><div class="a"><div>中央公民館周辺の公共施設を再編し、診療所・中央公民館・コミュニティセンター・道の駅などを、ひとつの「北山文化圏センター」として整える今帰仁村の事業です。施設はそれぞれ別の役割をもちながら、駐車場や広場を共有します。</div></div></details>
+  <details class="qa"><summary>なぜ施設をまとめるのですか？</summary><div class="a"><div>中央公民館は完成から50年、コミュニティセンターは開館から40年以上がたち、建物が古くなっているためです。また、村の施設の使われ方が変わり、ばらばらになった機能を使いやすい形でまとめ直すためです。村は、北山文化圏センターを、地域・命・世代・文化をつなぐ「つながりの拠点」と位置づけています。</div></div></details>
+  <details class="qa"><summary>場所はどこですか？</summary><div class="a"><div>今帰仁村の仲宗根・玉城の、中央公民館の周辺です。<a href="#about">位置図</a>もご覧ください。</div></div></details>
+  <details class="qa"><summary>このサイトは今帰仁村の公式サイトですか？</summary><div class="a"><div>いいえ。今帰仁村の了承を得て、北山文化圏センター事業化推進事業事務局が作成・運営しています。正式な手続き・申請などは、今帰仁村の公式サイトや窓口でご確認ください。</div></div></details>
+
+  <h2>スケジュール・工事中の暮らし</h2>
+  <details class="qa"><summary>いつから使えますか？</summary><div class="a"><div>診療所は令和8年（2026年）11月2日に開業しました。中央公民館とコミュニティセンターは令和10年度（2028年度）に利用開始の予定、道の駅は令和14年（2032年）に開業の予定です。</div></div></details>
+  <details class="qa"><summary>道の駅はもっと早くできませんか？</summary><div class="a"><div>いま決まっているのは、令和14年（2032年）の開業予定です。前倒しできないかを検討していますが、まだ決まっていません。決まり次第お知らせします。</div></div></details>
+  <details class="qa"><summary>工事はいつまで続きますか？</summary><div class="a"><div>中央公民館の改修は2回に分けて行い、1期（解体と補修）は令和8年度に終わり、2期は令和9年度の予定です。コミュニティセンターは令和8年度に建て替え工事を行い、いまの建物は令和9年度に解体する予定です。駐車場・外構の工事も令和9年度の予定です。</div></div></details>
+  <details class="qa"><summary>工事のあいだ、行事や集まりはどこでできますか？</summary><div class="a"><div>工事のあいだは、近隣の公民館などをご利用ください。</div></div></details>
+
+  <h2>施設について</h2>
+  <details class="qa"><summary>診療所は何科ですか？</summary><div class="a"><div>診療所（今帰仁診療所）は令和8年（2026年）11月2日に開業しました。診療科目・診療時間は、<a href="https://nakijinsin.com/" target="_blank" rel="noopener">今帰仁診療所のサイト</a>をご覧ください。</div></div></details>
+  <details class="qa"><summary>中央公民館の建物は壊すのですか？</summary><div class="a"><div>壊しません。昭和50年（1975年）に完成した建物の良さを残しながら、耐震改修をして使い続けます。建物の周りの縁側のような半屋外の空間も生かします。</div></div></details>
+  <details class="qa"><summary>改修後の中央公民館にはどんな部屋ができますか？</summary><div class="a"><div>講堂、活動室、ギャラリー、キッチンスタジオ、事務室などができます。<a href="#facilities">平面図</a>もご覧ください。使い方は、これから地域の声も聞きながら決めていきます。</div></div></details>
+  <details class="qa"><summary>新しいコミュニティセンターにはどんな部屋がありますか？</summary><div class="a"><div>鉄筋コンクリート造（一部鉄骨造）の2階建てで、ホールと舞台、会議室、授乳室などを備えます。ホールの客席は300席の予定です。</div></div></details>
+  <details class="qa"><summary>道の駅にはどんなお店が入りますか？</summary><div class="a"><div>検討中です。決まり次第お知らせします。</div></div></details>
+
+  <h2>使い方・申し込み・料金</h2>
+  <details class="qa"><summary>使用料はいくらですか？</summary><div class="a"><div>中央公民館・コミュニティセンターの部屋の使用料は、まだ決まっていません。決まり次第お知らせします。</div></div></details>
+  <details class="qa"><summary>部屋の申し込みはどうすればよいですか？</summary><div class="a"><div>申し込みの方法は、まだ決まっていません。利用開始（令和10年度の予定）の前にお知らせします。</div></div></details>
+  <details class="qa"><summary>駐車場はありますか？</summary><div class="a"><div>施設で駐車場や広場を共有する計画です。駐車場・外構の工事は令和9年度の予定です。台数は100台を超える予定です。</div></div></details>
+
+  <h2>参加・意見の出し方</h2>
+  <details class="qa"><summary>意見はどこに出せばよいですか？</summary><div class="a"><div>北山文化圏センター事業化推進事業事務局の問い合わせフォームで受け付けます。いただいた意見は、個人が特定されない形で事業の検討に生かします。</div></div></details>
+  <details class="qa"><summary>ワークショップはいつありますか？</summary><div class="a"><div>中央公民館の設計者・丸山欣也さんを迎えた「発見的方法ワークショップ」を、2027年3月12日（金）〜14日（日）の2泊3日で開きます。前夜の11日（木）には、丸山さんのレクチャー（オプション・参加は任意）があります。会場は今帰仁村コミュニティセンター、定員20人（先着順）、参加費は無料（宿泊費は1泊 学生500円・一般1,500円）で、どなたでも参加できます。<a href="#news/ws">募集のお知らせ</a>をご覧ください。</div></div></details>
+
+  <h2>運営・お金の出どころ</h2>
+  <details class="qa"><summary>だれが施設を運営するのですか？</summary><div class="a"><div>施設の管理・運営は、村づくり推進組織が担う予定です。くわしいことが決まり次第お知らせします。</div></div></details>
+  <details class="qa"><summary>お金はどこから出ていますか？</summary><div class="a"><div>今帰仁村が事業主体となり、国（内閣府）の「沖縄北部連携促進特別振興事業」の補助金を活用して整備しています。</div></div></details>
+</section>
+
+<!-- ========== 運営の体制 ========== -->
+<section class="page dz" data-page="org">
+  <h1>運営の体制</h1>
+  <p class="lead">この事業に、だれが、どの役割でかかわっているかです。</p>
+
+  <h2>この事業にかかわる4つの立場</h2>
+  <div class="roles">
+    <div class="card"><span class="role-no">1</span><h3>今帰仁村</h3><p>事業を進める主体です。計画を決め、施設を整えます。</p><p class="when">担当：今帰仁村 企画財政課</p></div>
+    <div class="card"><span class="role-no">2</span><h3>北山文化圏センター事業化推進事業事務局</h3><p>このサイトを作成・運営し、事業についてのご意見・ご質問の窓口になります。</p></div>
+    <div class="card"><span class="role-no">3</span><h3>設計・工事</h3><p>村の発注を受けて、建物の設計と工事を行います。</p><p class="when">コミュニティセンターの設計、中央公民館の改修の設計：AMS＋ホープ</p></div>
+    <div class="card"><span class="role-no">4</span><h3>施設の管理・運営の担い手</h3><p>村づくり推進組織が、施設の管理・運営を担う予定です。</p><p class="when">決まったことから、このページに書き足します。</p></div>
+  </div>
+
+  <h2>会議の体制</h2>
+  <p>計画づくりは「マスタープラン検討会議」で話し合いながら進めています。くわしくは <a href="#record">検討の記録</a> をご覧ください。</p>
+
+  <h2>お問い合わせ</h2>
+  <p>事業全体とこのサイトについては、北山文化圏センター事業化推進事業事務局（<a href="#site">お問い合わせ</a>）へお寄せください。</p>
+
+  <div class="note">このサイトは、今帰仁村の了承を得て、北山文化圏センター事業化推進事業事務局が作成・運営しています。今帰仁村の公式サイトではありません。正式な手続き・申請などは、今帰仁村の公式サイトや窓口でご確認ください。</div>
+</section>
+
+<!-- ========== このサイトについて ========== -->
+<section class="page dz" data-page="site">
+  <h1>このサイトについて</h1>
+  <p class="lead">このサイトの運営と、お問い合わせ先です。</p>
+
+  <h2>このサイトについて</h2>
+  <p>このサイトは、北山文化圏センター整備事業の全体像と進み具合を、村民のみなさんにわかりやすくお伝えするためのものです。</p>
+  <p>今帰仁村の了承を得て、北山文化圏センター事業化推進事業事務局が作成・運営しています。今帰仁村の公式サイトではありません。</p>
+
+  <h2>掲載の方針</h2>
+  <ul>
+    <li>村が決めたこと、公表されたことを載せます。</li>
+    <li>検討中のことは「検討中」と明記して載せます。</li>
+    <li>内容は今帰仁村 企画財政課と相談しながら掲載しています。お気づきの点があれば、随時直します。</li>
+    <li>正式な手続き・申請などは、今帰仁村の公式サイトや窓口でご確認ください。</li>
+  </ul>
+
+  <div id="ga-note" hidden>
+  <h2>アクセス解析について</h2>
+  <p>このサイトでは、よく読まれているページなどを知ってサイトをよくするために、Google アナリティクスを使っています。Google アナリティクスは Cookie（クッキー）を使って、閲覧したページや閲覧した時間などの情報を集めますが、お名前など個人を特定する情報は集めません。集めた情報は Google の<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">プライバシーポリシー</a>に沿って管理されます。情報を集めてほしくない方は、ブラウザの設定で Cookie を無効にするか、Google の<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">オプトアウト アドオン</a>をお使いください。</p>
+  </div>
+  <script>if (GA_ON) document.getElementById('ga-note').hidden = false;</script>
+
+  <h2>写真・資料の扱い</h2>
+  <p>掲載している写真・図面の無断転載はご遠慮ください。人物が写る写真は、ご本人の了承を得て掲載しています。</p>
+
+  <h2>お問い合わせ・ご意見</h2>
+  <p>事業へのご意見・ご質問は、下記までお寄せください。いただいた内容は、個人が特定されない形で事業の検討に生かします。</p>
+  <div class="table-wrap"><table>
+    <tr><th style="width:11em">窓口</th><td>北山文化圏センター事業化推進事業事務局<br><span style="font-size:.88rem;color:var(--muted)">事業の内容・このサイトについて、どちらもこちらへ</span></td></tr>
+    <tr><th>連絡の方法</th><td>問い合わせフォーム（準備中）</td></tr>
+  </table></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>北山文化圏センター 整備事業の情報サイト</b></div>
+    <div class="op">今帰仁村の了承を得て、北山文化圏センター事業化推進事業事務局が運営しています。今帰仁村の公式サイトではありません。<br>
+    今帰仁村公式サイト：<a href="https://www.nakijin.jp/" target="_blank" rel="noopener">www.nakijin.jp</a>　｜　<a href="#site">このサイトについて・お問い合わせ</a></div>
+  </div>
+</footer>
+
+<script>
+// 下書き（非公開）の記事は、手元のプレビュー（localhost）のときだけ drafts/drafts.js から読み込む
+if (["localhost","127.0.0.1"].includes(location.hostname)) document.write('<script src="drafts/drafts.js"><\/script>');
+</script>
+<script>
+// ページ切り替え（#about などで表示するページを選ぶ）
+const pages = document.querySelectorAll('section.page');
+const links = document.querySelectorAll('nav a');
+const nav = document.getElementById('gnav');
+const menuBtn = document.querySelector('.menu-btn');
+
+// お知らせ・記事のデータ
+const NEWS = [
+  { id:'ws', date:'2026-11-27', cat:'募集', pin:true, img:'img/hanyagai.jpg', title:'今帰仁中央公民館「発見的方法ワークショップ」参加者募集（講師：丸山欣也さんほか）',
+    lead:'中央公民館を設計した建築家の丸山欣也さん（Team ZOO アトリエモビル会長）を迎えて、2泊3日のワークショップを開きます。村を歩いて見つけたことをもとに、これからの中央公民館と北山文化圏センターの使い方を、いっしょに考えます。参加費は無料、どなたでも参加できます。',
+    body:`<h3>日程</h3><div class="table-wrap"><table>
+<tr><th style="width:9em">テーマ</th><td>「日陰を作る」――気候・風土・場所の発見</td></tr>
+<tr><th>日程</th><td>2027年3月12日（金）〜14日（日）　<b>2泊3日</b>（12日・13日の2泊）</td></tr>
+<tr><th>＋1日（オプション）</th><td>3月11日（木）夜　前夜の<b>レクチャー</b>（丸山欣也さん）。参加は任意です。前泊（11日の宿泊）もできます。レクチャーの会場などの詳細は、決まり次第このページでお知らせします。</td></tr>
+</table></div>
+<h3>タイムスケジュール（大まかな流れ）</h3><div class="table-wrap"><table>
+<tr><th style="width:9em"></th><th>午前</th><th>午後</th><th>夜</th></tr>
+<tr><th>3/11（木）<br><small>オプション</small></th><td>―</td><td>―</td><td><b>丸山欣也さんのレクチャー</b></td></tr>
+<tr><th>1日目 3/12（金）</th><td>集合・受付、説明</td><td>フィールドワーク（まち歩き・場所や材料探し）、講評</td><td>交流会、丸山さん（アトリエモビル）・杉山さんのレクチャー（宿泊：玉城公民館）</td></tr>
+<tr><th>2日目 3/13（土）</th><td>日陰のワークショップ（スケッチ・模型づくり）</td><td>制作、中間発表</td><td>スライド会、今帰仁の夜市の見学（宿泊：玉城公民館）</td></tr>
+<tr><th>3日目 3/14（日）</th><td>制作の仕上げ</td><td><b>発表・講評</b>、解散</td><td>―</td></tr>
+</table></div>
+<p>内容は変わることがあります。各日の時間は、お申し込みの方に、後日あらためてお知らせします。</p>
+<h3>会場・宿泊</h3><div class="table-wrap"><table>
+<tr><th style="width:9em">会場</th><td>今帰仁村コミュニティセンター <small>（今帰仁村仲宗根230-2）</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E4%BB%8A%E5%B8%B0%E4%BB%81%E6%9D%91%E3%82%B3%E3%83%9F%E3%83%A5%E3%83%8B%E3%83%86%E3%82%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E6%B2%96%E7%B8%84%E7%9C%8C%E5%9B%BD%E9%A0%AD%E9%83%A1%E4%BB%8A%E5%B8%B0%E4%BB%81%E6%9D%91%E4%BB%B2%E5%AE%97%E6%A0%B9230-2" target="_blank" rel="noopener">Googleマップで見る</a></td></tr>
+<tr><th>宿泊</th><td>玉城公民館 <small>（今帰仁村玉城612）</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E7%8E%89%E5%9F%8E%E5%8C%BA%E5%85%AC%E6%B0%91%E9%A4%A8%20%E6%B2%96%E7%B8%84%E7%9C%8C%E5%9B%BD%E9%A0%AD%E9%83%A1%E4%BB%8A%E5%B8%B0%E4%BB%81%E6%9D%91%E7%8E%89%E5%9F%8E612" target="_blank" rel="noopener">Googleマップで見る</a><br>12日・13日の2泊。希望する方は11日の前泊もできます</td></tr>
+<tr><th>宿泊費</th><td>1泊 学生500円・一般1,500円（2泊で学生1,000円・一般3,000円、前泊を入れた3泊で学生1,500円・一般4,500円）。お支払いの方法は、お申し込みの方に、後日あらためてお知らせします</td></tr>
+</table></div>
+<h3>講師</h3><figure style="margin:0 0 12px"><img src="img/ws/maruyama-portrait.jpg" alt="机に向かって話す丸山欣也さん" style="width:100%;max-width:420px;border-radius:8px;display:block"><figcaption class="gallery-cap">丸山欣也さん（写真：ご本人提供）</figcaption></figure><ul><li><b>丸山 欣也さん</b>（建築家、Team ZOO アトリエモビル会長、NPO法人有形デザイン機構理事長）… 昭和50年（1975年）に完成した中央公民館を、象設計集団とともに設計しました。</li><li><b>浅沼 秀治さん</b>（建築家、Team ZOO アトリエモビル代表取締役、NPO法人有形デザイン機構副理事長）</li><li><b>杉山 至さん</b>（兵庫県立芸術文化観光専門職大学 准教授、舞台美術家）</li></ul>
+<h3>「発見的方法」とは</h3><p>まちを歩き、目で見て、手で描きながら、その土地にすでにある良さや手がかりを見つけ出し、そこから計画を考えていく方法です。</p>
+<h3>丸山さんのスケッチから</h3><p>講師の丸山欣也さんが、今回のワークショップを考えながら描いたスケッチです。「日影は生活空間」――光が影を作り、風が通い、そこに暮らしが生まれる。光・風・生の三つを「三ッ巴」として、村の中で見つけていきます。</p>
+<blockquote class="sk-quote">沖縄は影が命を守ります<br>風が生まれて生きる場所が生まれます<br>光は影を作り出して生活の場となります<br>影は光があれば出て、生命を育む</blockquote>
+<div class="gallery sk"><img src="img/ws/maruyama-hikage.jpg" alt="雲が地面に影を落とし、柱や木の影が並ぶペン画。「日影は生活空間」と書かれている"><img src="img/ws/maruyama-wskou.jpg" alt="「今帰仁 WS 考」と題したノート。光・風・生の三つ巴などが水彩で描かれている"></div>
+<p class="gallery-cap">丸山欣也さんのスケッチ（2026年10月。ご本人の許可を得て掲載しています）</p>
+<h3>3日間の流れ（予定）</h3><figure style="margin:0 0 12px"><img src="img/ws/maruyama-walk.jpg" alt="まちを歩く丸山欣也さんと参加者" style="width:100%;max-width:640px;border-radius:8px;display:block"><figcaption class="gallery-cap">まちを歩く丸山欣也さん（写真：ご本人提供）</figcaption></figure><ol><li><b>歩いて見つける</b> … 中央公民館とそのまわり、村の中を歩き、気になったものを見て・描いて・記録します。</li><li><b>持ち寄って話す</b> … 見つけたことを持ち寄り、建物や場所の使い方の手がかりを探します。</li><li><b>形にして発表する</b> … これからの中央公民館・北山文化圏センターの使い方を、絵や模型にまとめて発表します。</li></ol>
+<h3>どんな形にまとめるか</h3><p>講師の企画では、ワークショップの最後のまとめ方を、期間・場所・参加する人に合わせて、次の3つから選びます。</p>
+<div class="forms"><div><b>原寸でつくる</b>見つけた材料で、実際の大きさのものを自分たちで建てる</div><div><b>模型をつくる</b>考えた使い方や空間を、模型にして見せる</div><div><b>スケッチで伝える</b>歩いて描いたスケッチをもとに、絵で発表する</div></div>
+<p>今回どの形にまとめるかは、講師と参加者で相談しながら決めます。</p>
+<h3>これまでのワークショップから</h3><p>講師の企画書に参考として載っている、これまでのワークショップの様子です（写真：浅沼秀治さん提供。掲載の許可を得ています）。</p>
+<div class="gallery"><img src="img/ws/kominkan-1.jpg" alt="赤い柱の建物の前の芝生で、竹の束を前に作業する参加者"><img src="img/ws/kominkan-2.jpg" alt="中庭で竹を組んで骨組みをつくる様子"><img src="img/ws/kominkan-3.jpg" alt="赤い柱のそばで竹を立てる様子"><img src="img/ws/kominkan-4.jpg" alt="赤い柱が並ぶ半屋外の空間"></div>
+<p class="gallery-cap">竹を組んで、屋外に空間をつくる</p>
+<div class="gallery"><img src="img/ws/indonesia-1.jpg" alt="水辺でスケッチをする参加者"><img src="img/ws/indonesia-2.jpg" alt="木の葉や枝で小屋のようなものをつくる参加者"><img src="img/ws/indonesia-3.jpg" alt="地面に並べられたたくさんのスケッチ"></div>
+<p class="gallery-cap">インドネシアの NGO とのワークショップ（歩いて、描いて、つくる）</p>
+<div class="gallery"><img src="img/ws/takao-1.jpg" alt="教室で作業する参加者"><img src="img/ws/takao-2.jpg" alt="黒板に貼り出されたスケッチ"><img src="img/ws/takao-3.jpg" alt="模型を囲んで話す参加者"></div>
+<p class="gallery-cap">高尾山ランドアートワークショップ（スケッチと模型づくり）</p>
+<div class="gallery"><img src="img/ws/butai-1.jpg" alt="劇場の舞台の上で輪になる参加者"><img src="img/ws/butai-2.jpg" alt="壁に貼った絵の前で発表する参加者"></div>
+<p class="gallery-cap">空間に絵を描き、発表する</p>
+<h3>募集の内容</h3><div class="table-wrap"><table>
+<tr><th style="width:9em">定員</th><td>20人（先着順）</td></tr>
+<tr><th>参加できる人</th><td>どなたでも（村外の方も参加できます）</td></tr>
+<tr><th>参加費</th><td>無料</td></tr>
+<tr><th>持ち物・服装</th><td>歩きやすく、汚れてもよい服装。そのほかの持ち物は、お申し込みの方に、後日あらためてお知らせします。</td></tr>
+<tr><th>締め切り</th><td>定員になり次第終了</td></tr>
+</table></div>
+<h3>申し込みのしかた</h3><p>このサイトの申し込みフォームからお申し込みください。電話・窓口での受付はしていません。</p><p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe2HEP7SNzJ3tG1jpFGV_n0bBYuDLlUdjjpAFrnQmnLpyf6Lw/viewform" target="_blank" rel="noopener">申し込み・お問い合わせフォーム</a></p>
+<h3>フライヤー（チラシ）</h3><p>印刷して配ったり、掲示したりできるフライヤーです（A4・1枚、PDF 約1.5MB）。</p><p><a class="btn light" style="border:1.5px solid var(--main)" href="img/ws/hakkenteki-ws-flyer.pdf" download="発見的方法ワークショップ_フライヤー.pdf">フライヤーをダウンロード（PDF）</a></p>
+<h3>主催・お問い合わせ</h3><p>主催：今帰仁村 企画財政課<br>お問い合わせ：北山文化圏センター事業化推進事業事務局</p><p>お問い合わせは、上の申し込みフォームで、最初の「ご用件」に「問い合わせる」を選んでお送りください。</p>` },
+  { id:'kiji5', date:'2026-11-25', cat:'読みもの', title:'ほかの地域の似た事業 ― 直して使う・まとめる・道の駅と一体に',
+    lead:'古い建物を直して使い続ける。ばらばらの施設をひとつにまとめる。道の駅と暮らしの施設を隣り合わせにする。北山文化圏センターと似た取り組みを紹介します。どれもそれぞれの地域の事情の中で進められたもので、北山がこのとおりになるという意味ではありません。',
+    body:`<h3>名建築を直して使い続けたまち</h3><p><b>愛媛県八幡浜市・日土小学校</b>　昭和30年代に建てられた木造の校舎です。直すか建て替えるかで地域を二分するほどの議論を経て、古い校舎を直す方針を決めました。工事は平成21年（2009年）に終わり、今も小学校として使われています。</p>
+<p><b>香川県庁舎東館</b>　直す案と建て替える案を、耐震の性能、使い勝手、工事中の使い方、建物の価値などの点から比べ、直す方法を選びました。令和元年（2019年）に耐震改修を終えています。</p>
+<h3>施設をまとめたまち</h3><p><b>沖縄県宮古島市・未来創造センター</b>　別々の場所にあった図書館と公民館をひとつにまとめ、令和元年（2019年）に開館しました。計画づくりでは、アンケートやワークショップで市民の意見を聞きました。</p>
+<h3>道の駅と暮らしの施設が隣り合うまち</h3><p><b>千葉県鋸南町・道の駅「保田小学校」</b>　使われなくなった小学校を直して、平成27年（2015年）に道の駅として開きました。古い建物の記憶を名前に残した例です。</p>
+<h3>北山で参考になること</h3><ul><li>直すか建て替えるかを、いくつもの点から比べて説明すること（香川県）</li><li>計画づくりの段階から、アンケートやワークショップで声を聞くこと（宮古島市）</li><li>施設が順に開いていく様子を、年表で見せること（紫波町）</li><li>古い建物や場所の記憶を、名前で伝えること（鋸南町）</li></ul>`,
+    refs:['八幡浜市「日土小学校校舎見学会の経緯」','香川県「香川県庁舎東館の耐震化について」','宮古島市「新中央公民館基本計画（素案）の公開について」','鋸南町「都市交流施設・道の駅『保田小学校』」'] },
+  { id:'kiji3', date:'2026-11-18', cat:'読みもの', img:'img/gusuku.jpg', title:'北山（ほくざん）と呼ばれる今帰仁村',
+    lead:'「北山文化圏センター」の「北山」は「ほくざん」と読みます。今帰仁は、かつて沖縄本島の北部をおさめた「北山」の中心でした。施設の名前に込められた地域の歴史を紹介します。',
+    body:`<h3>沖縄本島が3つに分かれていた時代</h3><p>14世紀ごろ、沖縄本島は、北山（ほくざん）・中山（ちゅうざん）・南山（なんざん）の3つの勢力に分かれていました。この時代を「三山（さんざん）時代」と呼びます。北山の王が住んでいたのが、今帰仁グスク（今帰仁城跡）です。</p>
+<h3>北山のその後</h3><p>北山は、中山の尚巴志（しょうはし）によって滅ぼされました。その後、今帰仁グスクには首里から「監守（かんしゅ）」が置かれ、北部をおさめる拠点になったと紹介されています。</p>
+<h3>国の史跡、そして世界遺産へ</h3><ul><li>昭和47年（1972年）5月15日、「今帰仁城跡 附シイナ城跡」として国の史跡に指定されました。</li><li>平成12年（2000年）12月、世界遺産「琉球王国のグスク及び関連遺産群」の一つとして登録されました。</li></ul>`,
+    refs:['文化庁 文化遺産オンライン「今帰仁城跡 附シイナ城跡」','文化庁 文化遺産オンライン「世界遺産 琉球王国のグスク及び関連遺産群」','今帰仁村「今帰仁村の集落・仲宗根」'] },
+  { id:'kaigi2', date:'2026-11-10', cat:'会議', img:'img/kaigi2-mokei.jpg', title:'第2回マスタープラン検討会議を開きました',
+    lead:'令和8年（2026年）10月6日、北山文化圏センターのマスタープラン（全体の方向）をつくるための、第2回の検討会議を今帰仁村役場で開きました。',
+    body:`<h3>午前：村内の視察</h3><p>建築、ランドスケープ、地域ブランドデザイン、事業戦略など各分野の専門家が、今帰仁城跡周辺や今泊集落、乙羽岳展望台などを巡り、村の歴史や暮らし、計画地との位置関係を確かめました。</p>
+<h3>午後：会議</h3><p>産業連携ゾーンに整備する、道の駅をめざす商業施設について、建物と屋外空間の配置の案が示されました。大きな建物を一つ建てるのではなく、小さな棟を集落のように並べて大きな軒下でつなぐ考え方や、ソーリガーの水辺を生かした広場づくりについて、意見を交わしました。あわせて、村民のみなさんと一緒に考える場の大切さも話し合いました。</p>
+<p>写真は、検討に使った配置の模型です（検討中の案です）。</p>
+<h3>これから</h3><p>今回の議論を踏まえ、マスタープランの取りまとめを進め、令和9年（2027年）3月に完成する予定です。会議の記録は<a href="#record">検討の記録</a>に載せています。</p>` },
+  { id:'koji-2611', date:'2026-11-13', cat:'工事', img:'img/koji-kominkan-naibu.jpg', title:'工事の進み具合（2026年11月）',
+    lead:'中央公民館とコミュニティセンターの工事の、いまの様子をお伝えします。',
+    body:`<h3>コミュニティセンター</h3><p>令和8年度は、新しい建物の建て替え工事を行っています。いまの（旧）コミュニティセンターは、令和9年度に解体する予定です。</p>
+<h3>中央公民館</h3><p>改修工事は2回に分けて行います。1期（解体と補修）は令和8年度に終わり、2期は令和9年度の予定です。利用開始は令和10年度（2028年度）の予定です。</p>
+<div class="gallery"><img src="img/koji-kominkan-naibu.jpg" alt="改修工事中の中央公民館の内部"><img src="img/koji-kominkan-tenjo.jpg" alt="補修中の天井と梁"></div><p class="gallery-cap">改修工事中の中央公民館。内部（左）と、補修中の天井（右）（2026年7月）</p>
+<h3>駐車場・外構</h3><p>駐車場・外構の工事は令和9年度の予定です。</p>` },
+  { id:'kiji1', date:'2026-11-11', cat:'読みもの', img:'img/kominkan-nakaniwa.jpg', title:'50年、村とともにある中央公民館 ― 建物の歴史と価値',
+    lead:'仲宗根の中央公民館は、昭和50年（1975年）に完成しました。大きな屋根と赤い柱が並ぶこの建物は、建築の世界でも高く評価されてきました。なぜ壊さずに直して使うのか。建物の歩みと良さを紹介します。',
+    body:`<h3>50年前に生まれた公民館</h3><p>中央公民館は、昭和50年（1975年）10月に完成しました。鉄筋コンクリート造の平屋です。設計は象設計集団で、アトリエ・モビルが協力しました。同じ設計者は、のちに名護市庁舎も手がけています。</p>
+<figure class="photo"><img src="img/kominkan-hashira3.jpg" alt="中庭に立つ3本の赤い柱と、建物を囲む柱の列"><figcaption>中庭に立つ3本の柱と、建物を囲む柱の列（2020年1月）</figcaption></figure>
+<h3>風が通る「アマハジ」の知恵</h3><p>270本をこえる柱が、大きな屋根を支えています。部屋と部屋のあいだは、柱と屋根に囲まれた半屋外の空間です。設計者はこの部分を「アマハジ」と呼んでいます。アマハジは、沖縄の民家によくある、縁側のような空間です。風は通り、強い日差しはやわらぎます。</p>
+<figure class="photo"><img src="img/kominkan-amahaji.jpg" alt="柱と屋根に囲まれた半屋外の空間"><figcaption>柱と屋根に囲まれた半屋外の空間（改修前、2021年9月）</figcaption></figure>
+<h3>村の人の手が加わった建物</h3><p>床や梁の貝殻は、村の人たちがひとつひとつ埋め込んだものだと、設計者が紹介しています。令和2年（2020年）1月には、全国の塗装業者のボランティア団体が柱の塗り直しを行い、村内の小学生も参加したと報じられています。</p>
+<figure class="photo"><img src="img/kominkan-kaigara.jpg" alt="柱の足もとの床に、貝殻で「1975」の数字が埋め込まれている"><figcaption>柱の足もとの床。貝殻で完成の年「1975」が描かれている（2022年5月）</figcaption></figure>
+<h3>建築の世界での評価</h3><ul><li>昭和52年（1977年）、設計者はこの建物で芸術選奨文部大臣新人賞を受けました。</li><li>平成27年度（2015年度）、DOCOMOMO Japan の選定建築に選ばれました。</li></ul>
+<h3>改修で残すもの・変わるもの</h3><p>建物の良さを残しながら耐震性を高めます。改修のあとは、講堂、活動室、ギャラリー、キッチンスタジオ、事務室などを備えた、新しい使い方に生まれ変わります。1期（解体と補修）は令和8年度に終わり、2期は令和9年度の予定です。</p>`,
+    refs:['象設計集団「今帰仁村中央公民館」','DOCOMOMO Japan「今帰仁村中央公民館」No.197','琉球新報 2020-01-14（柱の塗り直し）'] },
+  { id:'kiji4', date:'2026-11-06', cat:'読みもの', img:'img/ichizu.jpg', title:'施設がひとつになる理由',
+    lead:'「事業の全体の姿が見えにくい」という声をいただきました。なぜ施設をまとめるのか、いつ・どこから使えるようになるのかを、1本で説明します。',
+    body:`<h3>古くなった建物</h3><p>中央公民館は完成から50年、コミュニティセンターは開館から40年以上がたち、設備の不具合も増えていました。中央公民館は建物の良さを残して改修し、コミュニティセンターは新しい建物に建て替えます。</p>
+<h3>まとめると何が良くなるか</h3><ul><li><b>診療所</b> … 村の身近な医療の拠点</li><li><b>中央公民館</b> … 50年使われてきた建物を生かした、新しい活動とにぎわいの場</li><li><b>コミュニティセンター</b> … ホールと舞台を備えた、村の大きな集まりの場</li><li><b>道の駅</b> … 今帰仁の食と産業を伝え、訪れる人と村をつなぐ場</li></ul>
+<p>村は、北山文化圏センターを、地域・命・世代・文化をつなぐ「つながりの拠点」と位置づけています。</p>
+<h3>いつから使えるか</h3><p>診療所は令和8年（2026年）11月2日に開業しました。中央公民館とコミュニティセンターは令和10年度（2028年度）、道の駅は令和14年（2032年）の予定です。くわしくは<a href="#progress">スケジュールと進捗</a>をご覧ください。</p>
+<h3>どこにできるか</h3><p>今帰仁村仲宗根・玉城の、中央公民館の周辺です。</p>` },
+  { id:'shinryojo', date:'2026-11-04', cat:'診療所', img:'img/shinryojo-hokencenter.jpg', title:'診療所が開業しました',
+    lead:'北山文化圏センターの最初の施設として、令和8年（2026年）11月2日、今帰仁診療所が移転し、診療を始めました。',
+    body:`<p>診療科目・診療時間などは、<a href="https://nakijinsin.com/" target="_blank" rel="noopener">今帰仁診療所のサイト</a>をご覧ください。</p><p>中央公民館とコミュニティセンターは令和10年度、道の駅は令和14年の予定で、施設は順に開いていきます。</p>` },
+  { id:'open', date:'2026-11-04', cat:'サイト', title:'情報サイトを開設しました',
+    lead:'北山文化圏センター整備事業の全体像と進み具合を、村のみなさんにわかりやすくお伝えするため、このサイトを開設しました。',
+    body:`<p>このサイトは、今帰仁村の了承を得て、北山文化圏センター事業化推進事業事務局が運営しています。工事や会議に動きがあったときと、少なくとも毎月1回、内容を見直して更新します。</p><p>ご意見・ご質問は<a href="#site">問い合わせ</a>からお寄せください。</p>` },
+];
+if (window.DRAFTS) NEWS.push(...window.DRAFTS.map(d => ({...d, title:'【下書き・非公開】' + d.title})));
+NEWS.sort((a,b) => (b.pin?1:0)-(a.pin?1:0) || b.date.localeCompare(a.date));
+const CATS = ['すべて','お知らせ','工事','募集','読みもの'];
+const catOf = n => ['サイト','診療所','会議'].includes(n.cat) ? 'お知らせ' : n.cat;
+const fmt = d => d.replaceAll('-','.');
+const li = n => `<li><time>${fmt(n.date)}</time><span class="tag">${n.cat}</span><a href="#news/${n.id}">${n.pin?'<span class="pin">注目</span>':''}${n.title}</a></li>`;
+let curCat = 'すべて';
+function renderNews(){
+  document.getElementById('top-news').innerHTML = NEWS.slice(0,4).map(li).join('');
+  document.getElementById('chips').innerHTML = CATS.map(c => `<button aria-pressed="${c===curCat}" data-c="${c}">${c}</button>`).join('');
+  const list = NEWS.filter(n => curCat==='すべて' || catOf(n)===curCat);
+  const feat = list.filter(n => n.img || n.pin).slice(0,3);
+  document.getElementById('news-cards').innerHTML = feat.map(n => `<a class="ncard" href="#news/${n.id}">${n.img?`<img src="${n.img}" alt="">`:`<div class="noimg">${n.cat}</div>`}<div class="b"><time>${fmt(n.date)}　${n.cat}</time><b>${n.title}</b></div></a>`).join('');
+  document.getElementById('news-list').innerHTML = list.map(li).join('') || '<li>この分類のお知らせはまだありません。</li>';
+}
+document.getElementById('chips').addEventListener('click', e => { const c = e.target.dataset.c; if(c){ curCat = c; renderNews(); } });
+function renderArticle(id){
+  const n = NEWS.find(x => x.id === id);
+  document.getElementById('article').innerHTML = n ? `<p class="meta">${fmt(n.date)}　<span class="tag">${n.cat}</span></p><h1>${n.title}</h1>${n.img?`<figure class="photo"><img src="${n.img}" alt=""></figure>`:''}<p class="lead">${n.lead}</p>${n.body}${n.refs?`<div class="refs"><b>参考</b><ul>${n.refs.map(r=>`<li>${r}</li>`).join('')}</ul></div>`:''}` : '<p>記事が見つかりません。</p>';
+}
+
+function show(){
+  let name = (location.hash || '#top').slice(1);
+  let navName = name;
+  if(name.startsWith('news/')){ renderArticle(name.slice(5)); navName = 'news'; name = 'article'; }
+  let found = false;
+  pages.forEach(p => { const on = p.dataset.page === name; p.classList.toggle('show', on); if(on) found = true; });
+  if(!found){ pages[0].classList.add('show'); navName = 'top'; }
+  links.forEach(a => a.getAttribute('href') === '#' + navName ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);
+  ga_page(name === 'article' ? location.hash.slice(1) : (found ? name : 'top'));
+}
+renderNews();
+window.addEventListener('hashchange', show);
+// ページ内の移動（「くわしく ↓」など）。ページの切り替えは起こさない
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-scroll]');
+  if(!a) return;
+  e.preventDefault();
+  document.getElementById(a.dataset.scroll)?.scrollIntoView({behavior:'smooth', block:'start'});
+});
+menuBtn.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+
+// 年表（2026年4月〜2033年3月、年度単位）
+const START = 2026, YEARS = 7;
+const pos = (y, m) => ((y - START) * 12 + (m - 4)) / (YEARS * 12) * 100; // 年と月 → 横位置(%)
+const rows = [
+  { name:'診療所', bars:[['run',2026,11,2033,3,'運営']], open:[2026,11] },
+  { name:'中央公民館', bars:[['build',2026,4,2027,3,'改修1期'],['build',2027,4,2028,3,'改修2期'],['run',2028,4,2033,3,'運営']], open:[2028,4] },
+  { name:'コミュニティセンター', bars:[['build',2026,4,2027,3,'建て替え工事'],['build',2027,4,2028,3,'旧館の解体'],['run',2028,4,2033,3,'運営']], open:[2028,4] },
+  { name:'駐車場・外構', bars:[['build',2027,4,2028,3,'駐車場・外構']], open:[2028,4] },
+  { name:'道の駅', bars:[['plan',2026,4,2029,3,'計画・設計'],['build',2029,4,2032,3,'工事']], open:[2032,4] },
+];
+const g = document.getElementById('gantt');
+let html = '<div class="g-row head-row"><div></div><div class="g-years">';
+for(let i=0;i<YEARS;i++){ html += `<span>R${8+i}年度<br>${START+i}</span>`; }
+html += '</div></div>';
+rows.forEach(r => {
+  html += `<div class="g-row"><div class="g-label">${r.name}</div><div class="g-track">`;
+  r.bars.forEach(([k,y1,m1,y2,m2,label]) => {
+    const l = pos(y1,m1), w = pos(y2,m2+1) - l;
+    html += `<div class="g-bar g-${k}" style="left:${l}%;width:${w}%">${label}</div>`;
+  });
+  html += `<div class="g-open" style="left:${pos(...r.open)}%" title="開業・利用開始">開</div></div></div>`;
+});
+html += `<div class="g-now" style="left:calc(180px + (100% - 180px) * ${pos(2026,11)/100})"><span>今ここ（2026年11月）</span></div>`;
+g.innerHTML = html;
+
+show();
+</script>
+</body>
+</html>
