@@ -995,7 +995,7 @@ const NEWS = [
   { id:'shinryojo', date:'2026-11-04', cat:'診療所', img:'img/shinryojo-hokencenter.jpg', title:'診療所が開業しました',
     lead:'北山文化圏センターの最初の施設として、令和8年（2026年）11月2日、今帰仁診療所が移転し、診療を始めました。',
     body:`<p>診療科目・診療時間などは、<a href="https://nakijinsin.com/" target="_blank" rel="noopener">今帰仁診療所のサイト</a>をご覧ください。</p><p>中央公民館とコミュニティセンターは令和10年度、道の駅は令和14年の予定で、施設は順に開いていきます。</p>` },
-  { id:'nakijin-night', date:'2026-12-05', cat:'イベント', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/View_of_Kouri_Island_and_Kouri_Bridge_seen_from_Mount_Oppa_202408.jpg/1280px-View_of_Kouri_Island_and_Kouri_Bridge_seen_from_Mount_Oppa_202408.jpg', imgcap:'乙羽岳から見た古宇利島　写真：Kugel（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>、Wikimedia Commons）', title:'東京で「今帰仁ナイト IN TOKYO」を開きます（2027年1月26日）',
+  { id:'nakijin-night', date:'2026-12-05', cat:'イベント', thumb:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Kugani_Citrus_depressa.jpg/960px-Kugani_Citrus_depressa.jpg', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/View_of_Kouri_Island_and_Kouri_Bridge_seen_from_Mount_Oppa_202408.jpg/1280px-View_of_Kouri_Island_and_Kouri_Bridge_seen_from_Mount_Oppa_202408.jpg', imgcap:'乙羽岳から見た古宇利島　写真：Kugel（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>、Wikimedia Commons）', title:'東京で「今帰仁ナイト IN TOKYO」を開きます（2027年1月26日）',
     lead:'今帰仁の食と琉球舞踊を、東京の沖縄好きの方に味わっていただく一夜「今帰仁ナイト IN TOKYO」を、東京・代々木八幡のお店で開きます。',
     body:`<div class="table-wrap"><table>
 <tr><th style="width:9em">日時</th><td>2027年1月26日（火）17:00〜</td></tr>
@@ -1003,7 +1003,7 @@ const NEWS = [
 <tr><th>内容（予定）</th><td>今帰仁の食材を使った料理とお酒、琉球舞踊のライブ、今帰仁の特産品の展示・販売</td></tr>
 <tr><th>参加</th><td>事前予約制。会費・定員・予約の受付は、決まりしだい告知ページでお知らせします</td></tr>
 </table></div>
-<p>くわしくは<a href="https://foo9005-ship-it.github.io/nakijin-night-preview/save-the-date.html" target="_blank" rel="noopener">今帰仁ナイト IN TOKYO の告知ページ</a>をご覧ください。東京・首都圏にお知り合いがいらっしゃる方は、ぜひ教えてあげてください。</p>` },
+<p>くわしくは<a href="https://foo9005-ship-it.github.io/nakijin-night-preview/save-the-date.html" target="_blank" rel="noopener">今帰仁ナイト IN TOKYO の告知ページ</a>をご覧ください。東京・首都圏にお知り合いがいらっしゃる方は、ぜひ教えてあげてください。</p><p class="gallery-cap">お知らせ一覧の写真：シークワーサー　写真：Jpbrigand2（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>、Wikimedia Commons）</p>` },
   { id:'open', date:'2026-12-03', cat:'サイト', title:'情報サイトを開設しました',
     lead:'北山文化圏センター整備事業の全体像と進み具合を、村のみなさんにわかりやすくお伝えするため、このサイトを開設しました。',
     body:`<p>このサイトは、今帰仁村の了承を得て、北山文化圏センター事業化推進事業事務局が運営しています。工事や会議に動きがあったときと、少なくとも毎月1回、内容を見直して更新します。</p><p>ご意見・ご質問は<a href="#site">問い合わせ</a>からお寄せください。</p>` },
@@ -1020,7 +1020,7 @@ function renderNews(){
   document.getElementById('chips').innerHTML = CATS.map(c => `<button aria-pressed="${c===curCat}" data-c="${c}">${c}</button>`).join('');
   const list = NEWS.filter(n => curCat==='すべて' || catOf(n)===curCat);
   const feat = list.filter(n => n.img || n.pin).slice(0,3);
-  document.getElementById('news-cards').innerHTML = feat.map(n => `<a class="ncard" href="#news/${n.id}">${n.img?`<img src="${n.img}" alt="">`:`<div class="noimg">${n.cat}</div>`}<div class="b"><time>${fmt(n.date)}　${n.cat}</time><b>${n.title}</b></div></a>`).join('');
+  document.getElementById('news-cards').innerHTML = feat.map(n => `<a class="ncard" href="#news/${n.id}">${(n.thumb||n.img)?`<img src="${n.thumb||n.img}" alt="">`:`<div class="noimg">${n.cat}</div>`}<div class="b"><time>${fmt(n.date)}　${n.cat}</time><b>${n.title}</b></div></a>`).join('');
   document.getElementById('news-list').innerHTML = list.map(li).join('') || '<li>この分類のお知らせはまだありません。</li>';
 }
 document.getElementById('chips').addEventListener('click', e => { const c = e.target.dataset.c; if(c){ curCat = c; renderNews(); } });
